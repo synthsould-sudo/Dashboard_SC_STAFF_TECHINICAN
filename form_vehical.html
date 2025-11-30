@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Đăng ký Phương tiện Mới</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ecc8",
+              "background-light": "#f6f8f8",
+              "background-dark": "#10221f",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="flex h-screen w-full">
+      <aside class="flex w-64 flex-col bg-[#111817] p-4 text-white">
+        <a href="index.html" class="block hover:bg-[#1a2e2a]">
+          <div class="flex items-center gap-3 p-3">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="Company Logo"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt2dG284yMwrBn6siQ-qv90-zeoTuyRuQqD8Qr9XAD_UCUkgpI1UvF6jqKm7VV4XUxhNhEb7gslzCZqJFa080jA7yht9gqTpCYB_C6aQ1a2QyHcRUysdIodLjq13ZQ6WZ8EguN1GvtiFEl6XaJCf_UYsBKtf6q3SnVQR54sUqyxdfC8f1h9g7XeaULgWh3FJ1xuO76MT_PXni5I0Mv9tWwSJnFwjoMtWHu9-8jWeVyDA46IUnsOUfkHeeEmX4Iq4F1tYYyr8lMpZ2D');
+              "
+            ></div>
+            <div class="flex flex-col">
+              <h1 class="text-white text-base font-medium leading-normal">
+                Bảo hành EV
+              </h1>
+              <p class="text-[#9db9b4] text-sm font-normal leading-normal">
+                Hệ thống quản lý
+              </p>
+            </div>
+          </div>
+        </a>
+        <nav class="flex flex-col gap-2 mt-4">
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="dashboard.html"
+          >
+            <span class="material-symbols-outlined">dashboard</span>
+            <p class="text-sm font-medium leading-normal">Trang tổng quan</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary"
+            href="custum_profile.html"
+          >
+            <span class="material-symbols-outlined">directions_car</span>
+            <p class="text-sm font-medium leading-normal">
+              Hồ sơ Xe & Khách hàng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Claim.html"
+          >
+            <span class="material-symbols-outlined">receipt_long</span>
+            <p class="text-sm font-medium leading-normal">
+              Xử lý Yêu cầu Bảo hành
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Execution.html"
+          >
+            <span class="material-symbols-outlined">build_circle</span>
+            <p class="text-sm font-medium leading-normal">Thực thi Bảo hành</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="campaign.html"
+          >
+            <span class="material-symbols-outlined">campaign</span>
+            <p class="text-sm font-medium leading-normal">Chiến dịch</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Internal.html"
+          >
+            <span class="material-symbols-outlined">corporate_fare</span>
+            <p class="text-sm font-medium leading-normal">
+              Quản lý Nội bộ
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Part_Inven.html"
+          >
+            <span class="material-symbols-outlined">inventory_2</span>
+            <p class="text-sm font-medium leading-normal">
+              Quản lý Kho phụ tùng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Report.html"
+          >
+            <span class="material-symbols-outlined">analytics</span>
+            <p class="text-sm font-medium leading-normal">
+              Báo cáo & Phân tích
+            </p>
+          </a>
+        </nav>
+      </aside>
+      <main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark">
+        <div class="mx-auto max-w-5xl px-6 py-8">
+          <div class="flex flex-wrap gap-2 mb-4">
+            <a
+              class="text-gray-600 dark:text-white/60 hover:text-black dark:hover:text-white text-sm font-medium leading-normal"
+              href="#"
+              >Trang tổng quan</a
+            >
+            <span class="text-gray-600 dark:text-white/60 text-sm font-medium leading-normal"
+              >/</span
+            >
+            <a
+              class="text-gray-600 dark:text-white/60 hover:text-black dark:hover:text-white text-sm font-medium leading-normal"
+              href="#"
+              >Phương tiện</a
+            >
+            <span class="text-gray-600 dark:text-white/60 text-sm font-medium leading-normal"
+              >/</span
+            >
+            <span class="text-black dark:text-white text-sm font-medium leading-normal"
+              >Đăng ký Phương tiện</span
+            >
+          </div>
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-8">
+            <p
+              class="text-black dark:text-white text-4xl font-black leading-tight tracking-[-0.033em] min-w-72"
+            >
+              Đăng ký Phương tiện Mới
+            </p>
+          </div>
+          <div class="flex flex-col gap-8">
+            <div class="bg-white dark:bg-[#111817] p-6 rounded-xl border border-gray-200 dark:border-white/10">
+              <h2
+                class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6"
+              >
+                Chi tiết Phương tiện
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                  <label class="flex flex-col w-full">
+                    <p
+                      class="text-black dark:text-white text-sm font-medium leading-normal pb-2"
+                    >
+                      VIN (Số nhận dạng Phương tiện)
+                      <span class="text-primary">*</span>
+                    </p>
+                    <div class="flex items-stretch rounded-lg w-full">
+                      <input
+                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-white/20 bg-gray-100 dark:bg-[#1c2725] focus:border-primary/50 h-12 placeholder:text-gray-500 dark:placeholder:text-white/40 p-3 text-sm font-normal leading-normal rounded-r-none border-r-0"
+                        placeholder="Nhập VIN 17 chữ số"
+                        value=""
+                      />
+                      <button
+                        class="flex items-center gap-2 rounded-r-lg bg-primary/20 text-primary px-4 hover:bg-primary/30 transition-colors h-12 text-sm font-semibold border border-primary/50"
+                      >
+                        <span class="material-symbols-outlined text-base"
+                          >verified</span
+                        >
+                        Kiểm tra VIN
+                      </button>
+                    </div>
+                  </label>
+                </div>
+                <div>
+                  <label class="flex flex-col">
+                    <p
+                      class="text-black dark:text-white text-sm font-medium leading-normal pb-2"
+                    >
+                      Mẫu Phương tiện <span class="text-primary">*</span>
+                    </p>
+                    <input
+                      class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-white/20 bg-gray-100 dark:bg-[#1c2725] focus:border-primary/50 h-12 placeholder:text-gray-500 dark:placeholder:text-white/40 p-3 text-sm font-normal leading-normal"
+                      placeholder="VD: Model E"
+                      value=""
+                    />
+                  </label>
+                </div>
+                <div>
+                  <label class="flex flex-col">
+                    <p
+                      class="text-black dark:text-white text-sm font-medium leading-normal pb-2"
+                    >
+                      Odometer Hiện tại (km) <span class="text-primary">*</span>
+                    </p>
+                    <input
+                      class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-white/20 bg-gray-100 dark:bg-[#1c2725] focus:border-primary/50 h-12 placeholder:text-gray-500 dark:placeholder:text-white/40 p-3 text-sm font-normal leading-normal"
+                      placeholder="VD: 12500"
+                      type="number"
+                    />
+                  </label>
+                </div>
+                <div>
+                  <label class="flex flex-col">
+                    <p
+                      class="text-black dark:text-white text-sm font-medium leading-normal pb-2"
+                    >
+                      Ngày Bán <span class="text-primary">*</span>
+                    </p>
+                    <div class="relative">
+                      <input
+                        class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-white/20 bg-gray-100 dark:bg-[#1c2725] focus:border-primary/50 h-12 placeholder:text-gray-500 dark:placeholder:text-white/40 p-3 text-sm font-normal leading-normal"
+                        placeholder="Chọn ngày"
+                        type="date"
+                        value="2023-10-26"
+                      />
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-[#111817] p-6 rounded-xl border border-gray-200 dark:border-white/10">
+              <h2
+                class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6"
+              >
+                Thông tin Khách hàng
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="flex flex-col">
+                    <p
+                      class="text-black dark:text-white text-sm font-medium leading-normal pb-2"
+                    >
+                      Họ và Tên <span class="text-primary">*</span>
+                    </p>
+                    <input
+                      class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-white/20 bg-gray-100 dark:bg-[#1c2725] focus:border-primary/50 h-12 placeholder:text-gray-500 dark:placeholder:text-white/40 p-3 text-sm font-normal leading-normal"
+                      placeholder="Nhập họ tên đầy đủ của khách hàng"
+                      value=""
+                    />
+                  </label>
+                </div>
+                <div>
+                  <label class="flex flex-col">
+                    <p
+                      class="text-black dark:text-white text-sm font-medium leading-normal pb-2"
+                    >
+                      Số Điện thoại Liên hệ
+                    </p>
+                    <input
+                      class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-white/20 bg-gray-100 dark:bg-[#1c2725] focus:border-primary/50 h-12 placeholder:text-gray-500 dark:placeholder:text-white/40 p-3 text-sm font-normal leading-normal"
+                      placeholder="Nhập số điện thoại liên hệ"
+                      type="tel"
+                    />
+                  </label>
+                </div>
+                <div class="md:col-span-2">
+                  <label class="flex flex-col">
+                    <p
+                      class="text-black dark:text-white text-sm font-medium leading-normal pb-2"
+                    >
+                      Địa chỉ Email <span class="text-primary">*</span>
+                    </p>
+                    <input
+                      class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-white/20 bg-gray-100 dark:bg-[#1c2725] focus:border-primary/50 h-12 placeholder:text-gray-500 dark:placeholder:text-white/40 p-3 text-sm font-normal leading-normal"
+                      placeholder="Nhập địa chỉ email"
+                      type="email"
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-end gap-4 mt-2">
+              <button
+                class="px-6 py-3 rounded-lg text-sm font-semibold text-black dark:text-white bg-gray-200 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 transition-colors"
+              >
+                Hủy
+              </button>
+              <button
+                onclick="window.location.href='custum_profile.html';"
+                class="px-6 py-3 rounded-lg text-sm font-semibold text-[#10221f] bg-primary hover:bg-opacity-90 transition-colors"
+              >
+                Lưu Phương tiện
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

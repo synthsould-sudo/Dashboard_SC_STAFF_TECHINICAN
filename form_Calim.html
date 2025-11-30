@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tạo Yêu cầu Bảo hành</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ecc8",
+              "background-light": "#f6f8f8",
+              "background-dark": "#10221f",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      /* Ẩn các bước form mặc định */
+      .form-step {
+        display: none;
+      }
+      /* Hiển thị bước đang hoạt động */
+      .form-step.active {
+        display: flex;
+      }
+    </style>
+  </head>
+  <body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="flex h-screen w-full">
+      <aside class="flex w-64 flex-col bg-[#111817] p-4 text-white">
+        <a href="index.html" class="block hover:bg-[#1a2e2a]">
+            <div class="flex items-center gap-3 p-3">
+              <div
+                class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+                data-alt="Company Logo"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt2dG284yMwrBn6siQ-qv90-zeoTuyRuQqD8Qr9XAD_UCUkgpI1UvF6jqKm7VV4XUxhNhEb7gslzCZqJFa080jA7yht9gqTpCYB_C6aQ1a2QyHcRUysdIodLjq13ZQ6WZ8EguN1GvtiFEl6XaJCf_UYsBKtf6q3SnVQR54sUqyxdfC8f1h9g7XeaULgWh3FJ1xuO76MT_PXni5I0Mv9tWwSJnFwjoMtWHu9-8jWeVyDA46IUnsOUfkHeeEmX4Iq4F1tYYyr8lMpZ2D');
+                "
+              ></div>
+              <div class="flex flex-col">
+                <h1 class="text-white text-base font-medium leading-normal">
+                  Bảo hành EV
+                </h1>
+                <p class="text-[#9db9b4] text-sm font-normal leading-normal">
+                  Hệ thống quản lý
+                </p>
+              </div>
+            </div>
+          </a>
+        <nav class="flex flex-col gap-2 mt-4">
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="dashboard.html"
+          >
+            <span class="material-symbols-outlined">dashboard</span>
+            <p class="text-sm font-medium leading-normal">Trang tổng quan</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="custum_profile.html"
+          >
+            <span class="material-symbols-outlined">directions_car</span>
+            <p class="text-sm font-medium leading-normal">
+              Hồ sơ Xe & Khách hàng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary"
+            href="Claim.html"
+          >
+            <span class="material-symbols-outlined">receipt_long</span>
+            <p class="text-sm font-medium leading-normal">
+              Xử lý Yêu cầu Bảo hành
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Execution.html"
+          >
+            <span class="material-symbols-outlined">build_circle</span>
+            <p class="text-sm font-medium leading-normal">Thực thi Bảo hành</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="campaign.html"
+          >
+            <span class="material-symbols-outlined">campaign</span>
+            <p class="text-sm font-medium leading-normal">Chiến dịch</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Internal.html"
+          >
+            <span class="material-symbols-outlined">corporate_fare</span>
+            <p class="text-sm font-medium leading-normal">Quản lý Nội bộ</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Part_Inven.html"
+          >
+            <span class="material-symbols-outlined">inventory_2</span>
+            <p class="text-sm font-medium leading-normal">
+              Quản lý Kho phụ tùng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Report.html"
+          >
+            <span class="material-symbols-outlined">analytics</span>
+            <p class="text-sm font-medium leading-normal">
+              Báo cáo & Phân tích
+            </p>
+          </a>
+        </nav>
+      </aside>
+      <main class="flex flex-1 flex-col overflow-y-auto">
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-10 py-3 bg-[#111817] sticky top-0 z-10"
+        >
+          <div class="flex items-center gap-8 flex-1">
+            <label class="flex flex-col min-w-40 w-full max-w-lg">
+              <div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+                <div
+                  class="text-[#9db9b4] flex border-none bg-[#283936] items-center justify-center pl-4 rounded-l-lg"
+                >
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#283936] focus:border-none h-full placeholder:text-[#9db9b4] px-4 rounded-l-none pl-2 text-base font-normal leading-normal"
+                  placeholder="Tìm kiếm bằng VIN, Số yêu cầu, Tên khách hàng..."
+                  value=""
+                />
+              </div>
+            </label>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="relative flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#283936] text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+              <div
+                class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"
+              ></div>
+            </button>
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#283936] text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <span class="material-symbols-outlined">account_circle</span>
+            </button>
+          </div>
+        </header>
+        <div class="p-8 bg-background-light dark:bg-background-dark">
+          <div class="max-w-4xl mx-auto">
+            <div class="flex flex-wrap justify-between gap-3 mb-6">
+              <p
+                class="text-black dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]"
+              >
+                Tạo Yêu cầu Bảo hành
+              </p>
+            </div>
+            <div class="pb-3 mb-8">
+              <div
+                class="flex border-b border-black/10 dark:border-[#3b544f] gap-8"
+                id="claim-stepper"
+              >
+                <a
+                  class="stepper-tab flex flex-col items-center justify-center border-b-[3px] pb-[13px] pt-4 transition-colors"
+                  href="#"
+                  data-step="1"
+                >
+                  <p class="text-sm font-bold leading-normal tracking-[0.015em]">
+                    1. Mô tả Sự cố
+                  </p>
+                </a>
+                <a
+                  class="stepper-tab flex flex-col items-center justify-center border-b-[3px] pb-[13px] pt-4 transition-colors"
+                  href="#"
+                  data-step="2"
+                >
+                  <p class="text-sm font-bold leading-normal tracking-[0.015em]">
+                    2. Chẩn đoán & Giải pháp
+                  </p>
+                </a>
+                <a
+                  class="stepper-tab flex flex-col items-center justify-center border-b-[3px] pb-[13px] pt-4 transition-colors"
+                  href="#"
+                  data-step="3"
+                >
+                  <p class="text-sm font-bold leading-normal tracking-[0.015em]">
+                    3. Tài liệu đính kèm
+                  </p>
+                </a>
+                <a
+                  class="stepper-tab flex flex-col items-center justify-center border-b-[3px] pb-[13px] pt-4 transition-colors"
+                  href="#"
+                  data-step="4"
+                >
+                  <p class="text-sm font-bold leading-normal tracking-[0.015em]">
+                    4. Gửi yêu cầu
+                  </p>
+                </a>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-6">
+              <div class="form-step active flex flex-col gap-6" data-step="1">
+                <div
+                  class="bg-white dark:bg-[#111817] p-6 rounded-xl border border-gray-200 dark:border-white/10"
+                >
+                  <h2
+                    class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6 border-b border-gray-200 dark:border-[#3b544f] mb-6"
+                  >
+                    Chi tiết Sự cố và Phương tiện
+                  </h2>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <label class="flex flex-col">
+                      <p
+                        class="text-black dark:text-white text-base font-medium leading-normal pb-2"
+                      >
+                        Số VIN
+                      </p>
+                      <select
+                        class="form-select w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] focus:border-primary h-14 placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] px-4 text-base font-normal leading-normal appearance-none"
+                      >
+                        <option>Tìm kiếm hoặc chọn một số VIN</option>
+                        <option value="VIN1234567890">VIN1234567890</option>
+                        <option value="VIN0987654321">VIN0987654321</option>
+                      </select>
+                    </label>
+                    <label class="flex flex-col">
+                      <p
+                        class="text-black dark:text-white text-base font-medium leading-normal pb-2"
+                      >
+                        Số ODO (km)
+                      </p>
+                      <input
+                        class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] focus:border-primary h-14 placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] px-4 text-base font-normal leading-normal"
+                        placeholder="Nhập số ODO"
+                        value=""
+                        type="number"
+                      />
+                    </label>
+                    <label class="flex flex-col">
+                      <p
+                        class="text-black dark:text-white text-base font-medium leading-normal pb-2"
+                      >
+                        Thời gian ghi nhận sự cố
+                      </p>
+                      <input
+                        class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] focus:border-primary h-14 placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] px-4 text-base font-normal leading-normal"
+                        style="color-scheme: dark"
+                        type="datetime-local"
+                      />
+                    </label>
+                    <label class="flex flex-col md:col-span-2">
+                      <p
+                        class="text-black dark:text-white text-base font-medium leading-normal pb-2"
+                      >
+                        Mô tả chi tiết sự cố
+                      </p>
+                      <textarea
+                        class="form-textarea w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] focus:border-primary placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] p-4 text-base font-normal leading-normal"
+                        placeholder="Mô tả chi tiết các triệu chứng, điều kiện xảy ra và bất kỳ thông tin liên quan nào khác..."
+                        rows="6"
+                      ></textarea>
+                    </label>
+                  </div>
+                </div>
+                <div class="flex justify-end gap-4 mt-4">
+                  <button
+                    class="btn-cancel px-6 py-3 rounded-lg text-black dark:text-white font-bold bg-gray-200 dark:bg-[#3b544f] hover:bg-gray-300 dark:hover:bg-[#4a6a64] transition-colors"
+                    type="button"
+                    onclick="goToStep(1)"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    class="btn-next px-6 py-3 rounded-lg text-background-dark font-bold bg-primary hover:bg-opacity-90 transition-colors"
+                    type="button"
+                  >
+                    Tiếp theo
+                    <span class="material-symbols-outlined text-lg ml-2"
+                      >chevron_right</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-step flex-col gap-6" data-step="2">
+                <div
+                  class="bg-white dark:bg-[#111817] p-6 rounded-xl border border-gray-200 dark:border-white/10"
+                >
+                  <h2
+                    class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6 border-b border-gray-200 dark:border-[#3b544f] mb-6"
+                  >
+                    Chẩn đoán & Nguyên nhân Gốc
+                  </h2>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <label class="flex flex-col">
+                      <p
+                        class="text-black dark:text-white text-base font-medium leading-normal pb-2"
+                      >
+                        Mã Chẩn đoán (DTC/CIL)
+                      </p>
+                      <input
+                        class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] focus:border-primary h-14 placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] px-4 text-base font-normal leading-normal"
+                        placeholder="Nhập mã lỗi (ví dụ: P0A80)"
+                        value=""
+                      />
+                    </label>
+                    <label class="flex flex-col">
+                      <p
+                        class="text-black dark:text-white text-base font-medium leading-normal pb-2"
+                      >
+                        Xác định Nguyên nhân Gốc
+                      </p>
+                      <select
+                        class="form-select w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] focus:border-primary h-14 placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] px-4 text-base font-normal leading-normal appearance-none"
+                      >
+                        <option>Chọn nguyên nhân</option>
+                        <option>Lỗi Phần mềm/ECU</option>
+                        <option>Hỏng hóc Cơ khí</option>
+                        <option>Lỗi Mô-đun Pin</option>
+                        <option>Hỏng hóc Cảm biến</option>
+                      </select>
+                    </label>
+                    <label class="flex flex-col md:col-span-2">
+                      <p
+                        class="text-black dark:text-white text-base font-medium leading-normal pb-2"
+                      >
+                        Mô tả Chẩn đoán Kỹ thuật
+                      </p>
+                      <textarea
+                        class="form-textarea w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] focus:border-primary placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] p-4 text-base font-normal leading-normal"
+                        placeholder="Mô tả các bước chẩn đoán đã thực hiện và kết quả xác định..."
+                        rows="4"
+                      ></textarea>
+                    </label>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-white dark:bg-[#111817] p-6 rounded-xl border border-gray-200 dark:border-white/10"
+                >
+                  <h2
+                    class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6 border-b border-gray-200 dark:border-[#3b544f] mb-6"
+                  >
+                    Phụ tùng & Công lao động Yêu cầu
+                  </h2>
+                  <div class="flex flex-col gap-4">
+                    <label class="flex flex-col w-full md:w-1/2">
+                      <p
+                        class="text-black dark:text-white text-base font-medium leading-normal pb-2"
+                      >
+                        Ước tính Công lao động (giờ)
+                      </p>
+                      <input
+                        class="form-input w-full rounded-lg text-black dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] focus:border-primary h-14 placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] px-4 text-base font-normal leading-normal"
+                        placeholder="Nhập số giờ ước tính"
+                        type="number"
+                        step="0.1"
+                        min="0"
+                      />
+                    </label>
+
+                    <div class="overflow-x-auto">
+                      <h3
+                        class="text-black dark:text-white text-lg font-medium leading-normal mb-3"
+                      >
+                        Danh sách Phụ tùng
+                      </h3>
+                      <table
+                        class="w-full text-left rounded-lg overflow-hidden border border-gray-300 dark:border-[#3b544f]"
+                      >
+                        <thead class="bg-gray-100 dark:bg-[#1c2725]">
+                          <tr>
+                            <th
+                              class="py-3 px-4 text-sm font-medium text-gray-600 dark:text-white"
+                            >
+                              Mã Phụ tùng
+                            </th>
+                            <th
+                              class="py-3 px-4 text-sm font-medium text-gray-600 dark:text-white"
+                            >
+                              Mô tả
+                            </th>
+                            <th
+                              class="py-3 px-4 text-sm font-medium text-gray-600 dark:text-white text-center"
+                            >
+                              SL
+                            </th>
+                            <th
+                              class="py-3 px-4 text-sm font-medium text-gray-600 dark:text-white"
+                            >
+                              Hành động
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody
+                          class="divide-y divide-gray-200 dark:divide-[#3b544f] text-black dark:text-white"
+                        >
+                          <tr>
+                            <td class="py-3 px-4">EV-BATT-001</td>
+                            <td class="py-3 px-4 text-gray-600 dark:text-[#9db9b4]">
+                              Bộ Lắp ráp Pin HV
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                              <input
+                                type="number"
+                                value="1"
+                                min="1"
+                                class="form-input w-16 text-center rounded-lg border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] text-black dark:text-white"
+                              />
+                            </td>
+                            <td class="py-3 px-4">
+                              <button class="text-red-500 hover:text-red-600">
+                                Xóa
+                              </button>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="py-3 px-4">EV-SENS-011</td>
+                            <td class="py-3 px-4 text-gray-600 dark:text-[#9db9b4]">
+                              Cảm biến Tốc độ Bánh xe
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                              <input
+                                type="number"
+                                value="2"
+                                min="1"
+                                class="form-input w-16 text-center rounded-lg border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#1c2725] text-black dark:text-white"
+                              />
+                            </td>
+                            <td class="py-3 px-4">
+                              <button class="text-red-500 hover:text-red-600">
+                                Xóa
+                              </button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <button
+                      class="flex items-center gap-2 mt-4 text-primary font-medium hover:text-primary/80"
+                    >
+                      <span class="material-symbols-outlined text-lg"
+                        >add_circle</span
+                      >
+                      Thêm Phụ tùng
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex justify-between gap-4 mt-4">
+                  <button
+                    class="btn-prev px-6 py-3 rounded-lg text-black dark:text-white font-bold bg-gray-200 dark:bg-[#3b544f] hover:bg-gray-300 dark:hover:bg-[#4a6a64] transition-colors"
+                    type="button"
+                  >
+                    <span class="material-symbols-outlined text-lg mr-2"
+                      >chevron_left</span
+                    >
+                    Quay lại
+                  </button>
+                  <button
+                    class="btn-next px-6 py-3 rounded-lg text-background-dark font-bold bg-primary hover:bg-opacity-90 transition-colors"
+                    type="button"
+                  >
+                    Tiếp theo
+                    <span class="material-symbols-outlined text-lg ml-2"
+                      >chevron_right</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-step flex-col gap-6" data-step="3">
+                <div
+                  class="bg-white dark:bg-[#111817] p-6 rounded-xl border border-gray-200 dark:border-white/10"
+                >
+                  <h2
+                    class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6 border-b border-gray-200 dark:border-[#3b544f] mb-6"
+                  >
+                    Tải lên Tài liệu
+                  </h2>
+                  <div class="flex flex-col gap-6">
+                    <div
+                      class="border-2 border-dashed border-gray-400 dark:border-gray-600 rounded-lg p-8 text-center bg-gray-50 dark:bg-[#1c2725]"
+                    >
+                      <span
+                        class="material-symbols-outlined text-primary text-4xl mx-auto mb-2"
+                        >upload_file</span
+                      >
+                      <p class="text-black dark:text-white font-semibold mb-1">
+                        Kéo và thả file tại đây hoặc
+                        <span
+                          class="text-primary hover:underline cursor-pointer"
+                          >Duyệt tìm trên máy tính</span
+                        >
+                      </p>
+                      <p class="text-gray-600 dark:text-[#9db9b4] text-sm">
+                        Chấp nhận các định dạng: Ảnh (JPG, PNG), PDF, Tài liệu Word
+                      </p>
+                      <input
+                        type="file"
+                        multiple
+                        class="hidden"
+                        id="file-upload-input"
+                      />
+                      <label for="file-upload-input" class="sr-only"
+                        >Tải lên file</label
+                      >
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                      <h3
+                        class="text-black dark:text-white text-lg font-medium leading-normal"
+                      >
+                        Các Tài liệu Đã đính kèm (3)
+                      </h3>
+                      <div
+                        class="flex justify-between items-center p-3 rounded-lg border border-gray-300 dark:border-[#3b544f] bg-white dark:bg-[#1c2725]"
+                      >
+                        <div class="flex items-center gap-3">
+                          <span
+                            class="material-symbols-outlined text-red-500"
+                            >picture_as_pdf</span
+                          >
+                          <div class="flex flex-col">
+                            <p class="text-black dark:text-white text-sm font-medium">
+                              Báo_cáo_Chẩn_đoán_CL789.pdf
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-[#9db9b4]">
+                              1.2 MB
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          class="text-red-500 hover:text-red-600"
+                          title="Xóa file"
+                        >
+                          <span class="material-symbols-outlined text-lg"
+                            >delete</span
+                          >
+                        </button>
+                      </div>
+                      <div
+                        class="flex justify-between items-center p-3 rounded-lg border border-gray-300 dark:border-[#3b544f] bg-white dark:bg-[#1c2725]"
+                      >
+                        <div class="flex items-center gap-3">
+                          <span
+                            class="material-symbols-outlined text-blue-500"
+                            >image</span
+                          >
+                          <div class="flex flex-col">
+                            <p class="text-black dark:text-white text-sm font-medium">
+                              Ảnh_Lỗi_Pin_01.jpg
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-[#9db9b4]">
+                              450 KB
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          class="text-red-500 hover:text-red-600"
+                          title="Xóa file"
+                        >
+                          <span class="material-symbols-outlined text-lg"
+                            >delete</span
+                          >
+                        </button>
+                      </div>
+                      <div
+                        class="flex justify-between items-center p-3 rounded-lg border border-gray-300 dark:border-[#3b544f] bg-white dark:bg-[#1c2725]"
+                      >
+                        <div class="flex items-center gap-3">
+                          <span
+                            class="material-symbols-outlined text-green-500"
+                            >description</span
+                          >
+                          <div class="flex flex-col">
+                            <p class="text-black dark:text-white text-sm font-medium">
+                              Ghi_chú_Thêm.docx
+                            </p>
+                            <p class="text-xs text-gray-600 dark:text-[#9db9b4]">
+                              55 KB
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          class="text-red-500 hover:text-red-600"
+                          title="Xóa file"
+                        >
+                          <span class="material-symbols-outlined text-lg"
+                            >delete</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex justify-between gap-4 mt-4">
+                  <button
+                    class="btn-prev px-6 py-3 rounded-lg text-black dark:text-white font-bold bg-gray-200 dark:bg-[#3b544f] hover:bg-gray-300 dark:hover:bg-[#4a6a64] transition-colors"
+                    type="button"
+                  >
+                    <span class="material-symbols-outlined text-lg mr-2"
+                      >chevron_left</span
+                    >
+                    Quay lại
+                  </button>
+                  <button
+                    class="btn-next px-6 py-3 rounded-lg text-background-dark font-bold bg-primary hover:bg-opacity-90 transition-colors"
+                    type="button"
+                  >
+                    Tiếp theo
+                    <span class="material-symbols-outlined text-lg ml-2"
+                      >chevron_right</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-step flex-col gap-6" data-step="4">
+                <div
+                  class="bg-white dark:bg-[#111817] p-6 rounded-xl border border-gray-200 dark:border-white/10"
+                >
+                  <h2
+                    class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6 border-b border-gray-200 dark:border-[#3b544f] mb-6"
+                  >
+                    Tổng quan & Xác nhận
+                  </h2>
+                  <div class="flex flex-col gap-6">
+                    <p class="text-black dark:text-white font-medium">
+                      Vui lòng xác nhận lại tất cả thông tin dưới đây trước khi gửi yêu cầu.
+                    </p>
+
+                    <h3
+                      class="text-primary text-lg font-bold border-b border-gray-200 dark:border-[#3b544f] pb-2"
+                    >
+                      1. Chi tiết Sự cố
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-black dark:text-white">
+                      <div>
+                        <span class="text-gray-600 dark:text-[#9db9b4]">VIN:</span>
+                        <span class="ml-2 font-medium">VIN1234567890</span>
+                      </div>
+                      <div>
+                        <span class="text-gray-600 dark:text-[#9db9b4]">ODO:</span>
+                        <span class="ml-2 font-medium">12500 km</span>
+                      </div>
+                      <div class="md:col-span-2">
+                        <span class="text-gray-600 dark:text-[#9db9b4]">Mô tả:</span>
+                        <p class="mt-1 font-normal text-sm">
+                          Hệ thống báo lỗi động cơ, pin yếu, xe không thể khởi động. Sự cố xảy ra sau khi sạc nhanh.
+                        </p>
+                      </div>
+                    </div>
+
+                    <h3
+                      class="text-primary text-lg font-bold border-b border-gray-200 dark:border-[#3b544f] pb-2"
+                    >
+                      2. Chẩn đoán & Giải pháp
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-black dark:text-white">
+                      <div>
+                        <span class="text-gray-600 dark:text-[#9db9b4]">Mã Chẩn đoán:</span>
+                        <span class="ml-2 font-medium">P0A80</span>
+                      </div>
+                      <div>
+                        <span class="text-gray-600 dark:text-[#9db9b4]">Nguyên nhân Gốc:</span>
+                        <span class="ml-2 font-medium">Lỗi Mô-đun Pin</span>
+                      </div>
+                      <div>
+                        <span class="text-gray-600 dark:text-[#9db9b4]">Ước tính Công:</span>
+                        <span class="ml-2 font-medium">4.5 giờ</span>
+                      </div>
+                      <div class="md:col-span-2">
+                        <span class="text-gray-600 dark:text-[#9db9b4]">Phụ tùng Yêu cầu:</span>
+                        <ul class="list-disc list-inside ml-4 mt-1 font-normal text-sm">
+                          <li>EV-BATT-001 (Bộ Lắp ráp Pin HV) x 1</li>
+                          <li>EV-SENS-011 (Cảm biến Tốc độ Bánh xe) x 2</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <h3
+                      class="text-primary text-lg font-bold border-b border-gray-200 dark:border-[#3b544f] pb-2"
+                    >
+                      3. Tài liệu Đính kèm
+                    </h3>
+                    <div class="text-sm text-black dark:text-white">
+                      <p>
+                        <span class="text-gray-600 dark:text-[#9db9b4]">Tổng cộng:</span>
+                        <span class="ml-2 font-medium">3 files</span>
+                      </p>
+                      <ul class="list-disc list-inside ml-4 mt-1 font-normal text-sm text-primary">
+                        <li>Báo_cáo_Chẩn_đoán_CL789.pdf</li>
+                        <li>Ảnh_Lỗi_Pin_01.jpg</li>
+                        <li>Ghi_chú_Thêm.docx</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex justify-between gap-4 mt-4">
+                  <button
+                    class="btn-prev px-6 py-3 rounded-lg text-black dark:text-white font-bold bg-gray-200 dark:bg-[#3b544f] hover:bg-gray-300 dark:hover:bg-[#4a6a64] transition-colors"
+                    type="button"
+                  >
+                    <span class="material-symbols-outlined text-lg mr-2"
+                      >chevron_left</span
+                    >
+                    Quay lại
+                  </button>
+                  <button
+                    class="px-6 py-3 rounded-lg text-background-dark font-bold bg-primary hover:bg-opacity-90 transition-colors"
+                    type="submit"
+                  >
+                    <span class="material-symbols-outlined text-lg mr-2"
+                      >send</span
+                    >
+                    Gửi Yêu cầu Bảo hành
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      let currentStep = 1;
+      const totalSteps = 4;
+      const stepperTabs = document.querySelectorAll('.stepper-tab');
+      const formSteps = document.querySelectorAll('.form-step');
+
+      function updateUI() {
+        // 1. Cập nhật trạng thái Tabs/Stepper
+        stepperTabs.forEach(tab => {
+          const step = parseInt(tab.getAttribute('data-step'));
+          
+          tab.classList.remove('border-b-primary', 'text-primary');
+          tab.classList.add('border-b-transparent', 'text-gray-600', 'dark:text-[#9db9b4]');
+
+          if (step === currentStep) {
+            tab.classList.add('border-b-primary', 'text-primary', 'dark:text-white');
+            tab.classList.remove('border-b-transparent', 'text-gray-600', 'dark:text-[#9db9b4]');
+          }
+        });
+
+        // 2. Cập nhật nội dung Form
+        formSteps.forEach(stepContent => {
+          stepContent.classList.remove('active');
+          if (parseInt(stepContent.getAttribute('data-step')) === currentStep) {
+            stepContent.classList.add('active');
+            stepContent.style.display = 'flex'; // Hiển thị nội dung
+          } else {
+            stepContent.style.display = 'none'; // Ẩn nội dung
+          }
+        });
+      }
+
+      function goToStep(stepNumber) {
+          if (stepNumber >= 1 && stepNumber <= totalSteps) {
+              currentStep = stepNumber;
+              updateUI();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+      }
+
+      // Gán sự kiện cho các Tabs
+      stepperTabs.forEach(tab => {
+          tab.addEventListener('click', (e) => {
+              e.preventDefault();
+              const step = parseInt(tab.getAttribute('data-step'));
+              goToStep(step);
+          });
+      });
+
+      // Gán sự kiện cho nút Tiếp theo
+      document.querySelectorAll('.btn-next').forEach(button => {
+          button.addEventListener('click', () => goToStep(currentStep + 1));
+      });
+
+      // Gán sự kiện cho nút Quay lại
+      document.querySelectorAll('.btn-prev').forEach(button => {
+          button.addEventListener('click', () => goToStep(currentStep - 1));
+      });
+
+      // Khởi tạo giao diện lần đầu
+      document.addEventListener('DOMContentLoaded', updateUI);
+    </script>
+  </body>
+</html>

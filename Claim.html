@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Xử lý Yêu cầu Bảo hành</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ecc8",
+              "background-light": "#f6f8f8",
+              "background-dark": "#10221f",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="flex h-screen w-full">
+      <aside class="flex w-64 flex-col bg-[#111817] p-4 text-white">
+        <a href="index.html" class="block hover:bg-[#1a2e2a]">
+          <div class="flex items-center gap-3 p-3">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="Company Logo"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt2dG284yMwrBn6siQ-qv90-zeoTuyRuQqD8Qr9XAD_UCUkgpI1UvF6jqKm7VV4XUxhNhEb7gslzCZqJFa080jA7yht9gqTpCYB_C6aQ1a2QyHcRUysdIodLjq13ZQ6WZ8EguN1GvtiFEl6XaJCf_UYsBKtf6q3SnVQR54sUqyxdfC8f1h9g7XeaULgWh3FJ1xuO76MT_PXni5I0Mv9tWwSJnFwjoMtWHu9-8jWeVyDA46IUnsOUfkHeeEmX4Iq4F1tYYyr8lMpZ2D');
+              "
+            ></div>
+            <div class="flex flex-col">
+              <h1 class="text-white text-base font-medium leading-normal">
+                Bảo hành EV
+              </h1>
+              <p class="text-[#9db9b4] text-sm font-normal leading-normal">
+                Hệ thống quản lý
+              </p>
+            </div>
+          </div>
+        </a>
+        <nav class="flex flex-col gap-2 mt-4">
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="dashboard.html"
+          >
+            <span class="material-symbols-outlined">dashboard</span>
+            <p class="text-sm font-medium leading-normal">Trang tổng quan</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="custum_profile.html"
+          >
+            <span class="material-symbols-outlined">directions_car</span>
+            <p class="text-sm font-medium leading-normal">
+              Hồ sơ Xe & Khách hàng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary"
+            href="Claim.html"
+          >
+            <span class="material-symbols-outlined">receipt_long</span>
+            <p class="text-sm font-medium leading-normal">
+              Xử lý Yêu cầu Bảo hành
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Execution.html"
+          >
+            <span class="material-symbols-outlined">build_circle</span>
+            <p class="text-sm font-medium leading-normal">Thực thi Bảo hành</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="campaign.html"
+          >
+            <span class="material-symbols-outlined">campaign</span>
+            <p class="text-sm font-medium leading-normal">Chiến dịch</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Internal.html"
+          >
+            <span class="material-symbols-outlined">corporate_fare</span>
+            <p class="text-sm font-medium leading-normal">Quản lý Nội bộ</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Part_Inven.html"
+          >
+            <span class="material-symbols-outlined">inventory_2</span>
+            <p class="text-sm font-medium leading-normal">
+              Quản lý Kho phụ tùng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Report.html"
+          >
+            <span class="material-symbols-outlined">analytics</span>
+            <p class="text-sm font-medium leading-normal">
+              Báo cáo & Phân tích
+            </p>
+          </a>
+        </nav>
+      </aside>
+      <main class="flex flex-1 flex-col overflow-y-auto">
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-10 py-3 bg-[#111817] sticky top-0 z-10"
+        >
+          <div class="flex items-center gap-8 flex-1">
+            <label class="flex flex-col min-w-40 w-full max-w-lg">
+              <div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+                <div
+                  class="text-[#9db9b4] flex border-none bg-[#283936] items-center justify-center pl-4 rounded-l-lg"
+                >
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#283936] focus:border-none h-full placeholder:text-[#9db9b4] px-4 rounded-l-none pl-2 text-base font-normal leading-normal"
+                  placeholder="Tìm kiếm bằng VIN, Số yêu cầu, Tên khách hàng..."
+                  value=""
+                />
+              </div>
+            </label>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="relative flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#283936] text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+              <div
+                class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"
+              ></div>
+            </button>
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#283936] text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <span class="material-symbols-outlined">account_circle</span>
+            </button>
+          </div>
+        </header>
+        <div
+          class="flex-1 p-6 lg:p-10 bg-background-light dark:bg-background-dark"
+        >
+          <div class="mx-auto max-w-7xl">
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+              <div class="flex flex-col gap-2">
+                <p
+                  class="text-black dark:text-white text-4xl font-black leading-tight tracking-tight"
+                >
+                  Yêu cầu Bảo hành
+                </p>
+                <p
+                  class="text-gray-600 dark:text-[#9db9b4] text-base font-normal leading-normal"
+                >
+                  Xem, lọc và quản lý tất cả các yêu cầu bảo hành.
+                </p>
+              </div>
+              <button
+                onclick="window.location.href='form_Calim.html';"
+                class="flex min-w-[84px] items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary text-[#10221f] text-sm font-bold leading-normal tracking-wide hover:opacity-90"
+              >
+                <span class="material-symbols-outlined">add</span>
+                <span class="truncate">Tạo Yêu cầu Mới</span>
+              </button>
+            </div>
+            <div
+              class="flex flex-col gap-4 bg-white dark:bg-[#1A2E29] p-4 rounded-xl border border-black/10 dark:border-[#3b544f]"
+            >
+              <div class="flex gap-4">
+                <div class="flex-grow">
+                  <label class="flex flex-col min-w-40 h-12 w-full">
+                    <div
+                      class="flex w-full flex-1 items-stretch rounded-lg h-full"
+                    >
+                      <div
+                        class="text-gray-600 dark:text-[#9db9b4] flex bg-gray-100 dark:bg-[#283936] items-center justify-center pl-4 rounded-l-lg border-r-0 border border-gray-300 dark:border-none"
+                      >
+                        <span class="material-symbols-outlined">search</span>
+                      </div>
+                      <input
+                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-black dark:text-white focus:outline-0 focus:ring-0 ring-inset focus:ring-primary border border-gray-300 dark:border-none bg-gray-100 dark:bg-[#283936] focus:border-none h-full placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal"
+                        placeholder="Tìm kiếm bằng ID Yêu cầu, VIN, hoặc Tên Khách hàng..."
+                        value=""
+                      />
+                    </div>
+                  </label>
+                </div>
+                <details
+                  class="flex flex-col rounded-lg border border-black/10 dark:border-[#3b544f] bg-white dark:bg-[#1A2E29] group text-black dark:text-white"
+                >
+                  <summary
+                    class="flex cursor-pointer items-center justify-between gap-6 p-3"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="material-symbols-outlined text-gray-600 dark:text-white"
+                        >filter_list</span
+                      >
+                      <p class="text-sm font-medium leading-normal">
+                        Bộ lọc Nâng cao
+                      </p>
+                    </div>
+                    <span
+                      class="material-symbols-outlined text-gray-600 dark:text-white group-open:rotate-180 transition-transform"
+                      >expand_more</span
+                    >
+                  </summary>
+                  <div
+                    class="border-t border-black/10 dark:border-[#3b544f] p-4"
+                  >
+                    <div
+                      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                    >
+                      <div class="flex flex-col gap-2">
+                        <label
+                          class="text-sm font-medium text-gray-600 dark:text-white/80"
+                          >Trạng thái</label
+                        >
+                        <select
+                          class="form-select w-full rounded-lg bg-gray-100 dark:bg-[#283936] border border-gray-300 dark:border-none text-black dark:text-white focus:ring-primary ring-inset"
+                        >
+                          <option>Tất cả Trạng thái</option>
+                          <option>Đã phê duyệt</option>
+                          <option>Đang chờ</option>
+                          <option>Đã từ chối</option>
+                          <option>Đang tiến hành</option>
+                        </select>
+                      </div>
+                      <div class="flex flex-col gap-2">
+                        <label
+                          class="text-sm font-medium text-gray-600 dark:text-white/80"
+                          >Khoảng thời gian</label
+                        >
+                        <div class="flex items-center gap-2">
+                          <input
+                            class="form-input w-full rounded-lg bg-gray-100 dark:bg-[#283936] border border-gray-300 dark:border-none text-black/80 dark:text-white/80 focus:ring-primary ring-inset"
+                            type="date"
+                          />
+                          <span class="text-gray-600 dark:text-white/80"
+                            >-</span
+                          >
+                          <input
+                            class="form-input w-full rounded-lg bg-gray-100 dark:bg-[#283936] border border-gray-300 dark:border-none text-black/80 dark:text-white/80 focus:ring-primary ring-inset"
+                            type="date"
+                          />
+                        </div>
+                      </div>
+                      <div class="flex flex-col gap-2">
+                        <label
+                          class="text-sm font-medium text-gray-600 dark:text-white/80"
+                          >Kỹ thuật viên</label
+                        >
+                        <select
+                          class="form-select w-full rounded-lg bg-gray-100 dark:bg-[#283936] border border-gray-300 dark:border-none text-black dark:text-white focus:ring-primary ring-inset"
+                        >
+                          <option>Tất cả Kỹ thuật viên</option>
+                          <option>John Doe</option>
+                          <option>Jane Smith</option>
+                          <option>Mike Ross</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+            <div
+              class="mt-6 overflow-x-auto bg-white dark:bg-[#1A2E29] rounded-xl border border-black/10 dark:border-[#3b544f]"
+            >
+              <table class="w-full text-left">
+                <thead class="border-b border-black/10 dark:border-[#3b544f]">
+                  <tr class="bg-gray-50 dark:bg-[#1c2725]">
+                    <th
+                      class="p-4 text-sm font-semibold text-gray-600 dark:text-white/80"
+                    >
+                      ID Yêu cầu
+                    </th>
+                    <th
+                      class="p-4 text-sm font-semibold text-gray-600 dark:text-white/80"
+                    >
+                      VIN
+                    </th>
+                    <th
+                      class="p-4 text-sm font-semibold text-gray-600 dark:text-white/80"
+                    >
+                      Khách hàng
+                    </th>
+                    <th
+                      class="p-4 text-sm font-semibold text-gray-600 dark:text-white/80"
+                    >
+                      Ngày tạo
+                    </th>
+                    <th
+                      class="p-4 text-sm font-semibold text-gray-600 dark:text-white/80"
+                    >
+                      Trạng thái
+                    </th>
+                    <th
+                      class="p-4 text-sm font-semibold text-gray-600 dark:text-white/80"
+                    >
+                      Kỹ thuật viên
+                    </th>
+                    <th
+                      class="p-4 text-sm font-semibold text-gray-600 dark:text-white/80 text-right"
+                    >
+                      Hành động
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-[#283936]">
+                  <tr
+                    class="hover:bg-gray-50 dark:hover:bg-[#283936]/50 cursor-pointer text-black dark:text-white"
+                  >
+                    <td class="p-4 text-sm font-mono">#EVW789C1</td>
+                    <td
+                      class="p-4 text-sm text-gray-600 dark:text-white/80 font-mono"
+                    >
+                      JN1AZ00B75X...
+                    </td>
+                    <td class="p-4 text-sm">Alice Johnson</td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      2024-07-21
+                    </td>
+                    <td class="p-4 text-sm">
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/20 text-green-600 dark:text-green-300"
+                        >Đã phê duyệt</span
+                      >
+                    </td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      John Doe
+                    </td>
+                    <td class="p-4 text-right">
+                      <button class="text-primary hover:text-primary/80">
+                        Xem
+                      </button>
+                    </td>
+                  </tr>
+                  <tr
+                    class="hover:bg-gray-50 dark:hover:bg-[#283936]/50 cursor-pointer text-black dark:text-white"
+                  >
+                    <td class="p-4 text-sm font-mono">#EVW789B2</td>
+                    <td
+                      class="p-4 text-sm text-gray-600 dark:text-white/80 font-mono"
+                    >
+                      5YJSA1CN0HF...
+                    </td>
+                    <td class="p-4 text-sm">Bob Williams</td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      2024-07-20
+                    </td>
+                    <td class="p-4 text-sm">
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-500/20 text-yellow-600 dark:text-yellow-300"
+                        >Đang chờ</span
+                      >
+                    </td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      Jane Smith
+                    </td>
+                    <td class="p-4 text-right">
+                      <button class="text-primary hover:text-primary/80">
+                        Xem
+                      </button>
+                    </td>
+                  </tr>
+                  <tr
+                    class="hover:bg-gray-50 dark:hover:bg-[#283936]/50 cursor-pointer text-black dark:text-white"
+                  >
+                    <td class="p-4 text-sm font-mono">#EVW789A3</td>
+                    <td
+                      class="p-4 text-sm text-gray-600 dark:text-white/80 font-mono"
+                    >
+                      1G1FY1EU5G1...
+                    </td>
+                    <td class="p-4 text-sm">Charlie Brown</td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      2024-07-19
+                    </td>
+                    <td class="p-4 text-sm">
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/20 text-red-600 dark:text-red-300"
+                        >Đã từ chối</span
+                      >
+                    </td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      John Doe
+                    </td>
+                    <td class="p-4 text-right">
+                      <button class="text-primary hover:text-primary/80">
+                        Xem
+                      </button>
+                    </td>
+                  </tr>
+                  <tr
+                    class="hover:bg-gray-50 dark:hover:bg-[#283936]/50 cursor-pointer text-black dark:text-white"
+                  >
+                    <td class="p-4 text-sm font-mono">#EVW788F5</td>
+                    <td
+                      class="p-4 text-sm text-gray-600 dark:text-white/80 font-mono"
+                    >
+                      WBY1Z2C52E0...
+                    </td>
+                    <td class="p-4 text-sm">Diana Prince</td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      2024-07-18
+                    </td>
+                    <td class="p-4 text-sm">
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/20 text-blue-600 dark:text-blue-300"
+                        >Đang tiến hành</span
+                      >
+                    </td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      Mike Ross
+                    </td>
+                    <td class="p-4 text-right">
+                      <button class="text-primary hover:text-primary/80">
+                        Xem
+                      </button>
+                    </td>
+                  </tr>
+                  <tr
+                    class="hover:bg-gray-50 dark:hover:bg-[#283936]/50 cursor-pointer text-black dark:text-white"
+                  >
+                    <td class="p-4 text-sm font-mono">#EVW788E4</td>
+                    <td
+                      class="p-4 text-sm text-gray-600 dark:text-white/80 font-mono"
+                    >
+                      3FA6P0SU7H...
+                    </td>
+                    <td class="p-4 text-sm">Eva Green</td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      2024-07-17
+                    </td>
+                    <td class="p-4 text-sm">
+                      <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/20 text-green-600 dark:text-green-300"
+                        >Đã phê duyệt</span
+                      >
+                    </td>
+                    <td class="p-4 text-sm text-gray-600 dark:text-white/80">
+                      Jane Smith
+                    </td>
+                    <td class="p-4 text-right">
+                      <button class="text-primary hover:text-primary/80">
+                        Xem
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex items-center justify-between mt-6">
+              <p class="text-sm text-gray-600 dark:text-white/60">
+                Hiển thị 1 đến 5 trên tổng số 25 yêu cầu
+              </p>
+              <div class="flex items-center gap-2">
+                <button
+                  class="flex items-center justify-center h-8 w-8 rounded-lg text-gray-600 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-[#283936] hover:text-black dark:hover:text-white"
+                >
+                  <span class="material-symbols-outlined text-lg"
+                    >chevron_left</span
+                  >
+                </button>
+                <button
+                  class="flex items-center justify-center h-8 w-8 rounded-lg text-[#10221f] bg-primary text-sm font-bold"
+                >
+                  1
+                </button>
+                <button
+                  class="flex items-center justify-center h-8 w-8 rounded-lg text-black/80 dark:text-white/80 hover:bg-gray-100 dark:hover:bg-[#283936] text-sm"
+                >
+                  2
+                </button>
+                <button
+                  class="flex items-center justify-center h-8 w-8 rounded-lg text-black/80 dark:text-white/80 hover:bg-gray-100 dark:hover:bg-[#283936] text-sm"
+                >
+                  3
+                </button>
+                <span class="text-gray-600 dark:text-white/60">...</span>
+                <button
+                  class="flex items-center justify-center h-8 w-8 rounded-lg text-black/80 dark:text-white/80 hover:bg-gray-100 dark:hover:bg-[#283936] text-sm"
+                >
+                  5
+                </button>
+                <button
+                  class="flex items-center justify-center h-8 w-8 rounded-lg text-gray-600 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-[#283936] hover:text-black dark:hover:text-white"
+                >
+                  <span class="material-symbols-outlined text-lg"
+                    >chevron_right</span
+                  >
+                </button>
+              </div>
+            </div>
+            <div
+              class="mt-12 p-6 bg-white dark:bg-[#1A2E29] rounded-xl border border-black/10 dark:border-[#3b544f]"
+            >
+              <h3 class="text-xl font-bold text-black dark:text-white mb-4">
+                Tổng quan Lịch Dịch vụ
+              </h3>
+              <p class="text-gray-600 dark:text-white/60 mb-6">
+                Xem nhanh các dịch vụ bảo hành đã lên lịch trong tháng này.
+              </p>
+              <div class="max-w-sm mx-auto">
+                <div
+                  class="flex min-w-72 max-w-[336px] flex-1 flex-col gap-0.5"
+                >
+                  <div class="flex items-center p-1 justify-between">
+                    <button
+                      class="text-black dark:text-white flex size-10 items-center justify-center hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      <span class="material-symbols-outlined text-lg"
+                        >chevron_left</span
+                      >
+                    </button>
+                    <p
+                      class="text-black dark:text-white text-base font-bold leading-tight flex-1 text-center"
+                    >
+                      Tháng Bảy 2024
+                    </p>
+                    <button
+                      class="text-black dark:text-white flex size-10 items-center justify-center hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      <span class="material-symbols-outlined text-lg"
+                        >chevron_right</span
+                      >
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-7">
+                    <p
+                      class="text-black dark:text-white text-[13px] font-bold leading-normal tracking-[0.015em] flex h-12 w-full items-center justify-center pb-0.5"
+                    >
+                      CN
+                    </p>
+                    <p
+                      class="text-black dark:text-white text-[13px] font-bold leading-normal tracking-[0.015em] flex h-12 w-full items-center justify-center pb-0.5"
+                    >
+                      T2
+                    </p>
+                    <p
+                      class="text-black dark:text-white text-[13px] font-bold leading-normal tracking-[0.015em] flex h-12 w-full items-center justify-center pb-0.5"
+                    >
+                      T3
+                    </p>
+                    <p
+                      class="text-black dark:text-white text-[13px] font-bold leading-normal tracking-[0.015em] flex h-12 w-full items-center justify-center pb-0.5"
+                    >
+                      T4
+                    </p>
+                    <p
+                      class="text-black dark:text-white text-[13px] font-bold leading-normal tracking-[0.015em] flex h-12 w-full items-center justify-center pb-0.5"
+                    >
+                      T5
+                    </p>
+                    <p
+                      class="text-black dark:text-white text-[13px] font-bold leading-normal tracking-[0.015em] flex h-12 w-full items-center justify-center pb-0.5"
+                    >
+                      T6
+                    </p>
+                    <p
+                      class="text-black dark:text-white text-[13px] font-bold leading-normal tracking-[0.015em] flex h-12 w-full items-center justify-center pb-0.5"
+                    >
+                      T7
+                    </p>
+                  </div>
+                  <div class="grid grid-cols-7">
+                    <button
+                      class="h-12 w-full text-gray-500 text-sm font-medium"
+                    >
+                      29
+                    </button>
+                    <button
+                      class="h-12 w-full text-gray-500 text-sm font-medium"
+                    >
+                      30
+                    </button>
+                    <button
+                      class="h-12 w-full text-gray-500 text-sm font-medium"
+                    >
+                      1
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      2
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      3
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      4
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium"
+                    >
+                      <div
+                        class="flex size-full items-center justify-center rounded-full bg-primary/20 text-primary"
+                      >
+                        5
+                      </div>
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      6
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      7
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      8
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      9
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      10
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      11
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      12
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      13
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      14
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      15
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      16
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      17
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      18
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      19
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium"
+                    >
+                      <div
+                        class="flex size-full items-center justify-center rounded-full bg-primary/20 text-primary"
+                      >
+                        20
+                      </div>
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      21
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      22
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium"
+                    >
+                      <div
+                        class="flex size-full items-center justify-center rounded-full bg-primary text-[#10221f]"
+                      >
+                        23
+                      </div>
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      24
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      25
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      26
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      27
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      28
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      29
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      30
+                    </button>
+                    <button
+                      class="h-12 w-full text-black dark:text-white text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#283936] rounded-full"
+                    >
+                      31
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

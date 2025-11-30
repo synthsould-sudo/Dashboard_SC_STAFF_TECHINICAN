@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Báo cáo & Phân tích</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ecc8",
+              "background-light": "#f6f8f8",
+              "background-dark": "#10221f",
+            },
+            fontFamily: { display: ["Inter", "sans-serif"] },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="flex h-screen w-full">
+      <aside class="flex w-64 flex-col bg-[#111817] p-4 text-white">
+        <a href="index.html" class="block hover:bg-[#1a2e2a]">
+          <div class="flex items-center gap-3 p-3">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="Company Logo"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt2dG284yMwrBn6siQ-qv90-zeoTuyRuQqD8Qr9XAD_UCUkgpI1UvF6jqKm7VV4XUxhNhEb7gslzCZqJFa080jA7yht9gqTpCYB_C6aQ1a2QyHcRUysdIodLjq13ZQ6WZ8EguN1GvtiFEl6XaJCf_UYsBKtf6q3SnVQR54sUqyxdfC8f1h9g7XeaULgWh3FJ1xuO76MT_PXni5I0Mv9tWwSJnFwjoMtWHu9-8jWeVyDA46IUnsOUfkHeeEmX4Iq4F1tYYyr8lMpZ2D');
+              "
+            ></div>
+            <div class="flex flex-col">
+              <h1 class="text-white text-base font-medium leading-normal">
+                Bảo hành EV
+              </h1>
+              <p class="text-[#9db9b4] text-sm font-normal leading-normal">
+                Hệ thống quản lý
+              </p>
+            </div>
+          </div>
+        </a>
+        <nav class="flex flex-col gap-2 mt-4">
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="dashboard.html"
+          >
+            <span class="material-symbols-outlined">dashboard</span>
+            <p class="text-sm font-medium leading-normal">Trang tổng quan</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="custum_profile.html"
+          >
+            <span class="material-symbols-outlined">directions_car</span>
+            <p class="text-sm font-medium leading-normal">
+              Hồ sơ Xe & Khách hàng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Claim.html"
+          >
+            <span class="material-symbols-outlined">receipt_long</span>
+            <p class="text-sm font-medium leading-normal">
+              Xử lý Yêu cầu Bảo hành
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Execution.html"
+          >
+            <span class="material-symbols-outlined">build_circle</span>
+            <p class="text-sm font-medium leading-normal">Thực thi Bảo hành</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="campaign.html"
+          >
+            <span class="material-symbols-outlined">campaign</span>
+            <p class="text-sm font-medium leading-normal">Chiến dịch</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Internal.html"
+          >
+            <span class="material-symbols-outlined">corporate_fare</span>
+            <p class="text-sm font-medium leading-normal">
+              Quản lý Nội bộ
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Part_Inven.html"
+          >
+            <span class="material-symbols-outlined">inventory_2</span>
+            <p class="text-sm font-medium leading-normal">
+              Quản lý Kho phụ tùng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary"
+            href="Report.html"
+          >
+            <span class="material-symbols-outlined">analytics</span>
+            <p class="text-sm font-medium leading-normal">
+              Báo cáo & Phân tích
+            </p>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 overflow-y-auto">
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-10 py-3 bg-[#111817] sticky top-0 z-10"
+        >
+          <div class="flex items-center gap-8 flex-1">
+            <label class="flex flex-col min-w-40 w-full max-w-lg">
+              <div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+                <div
+                  class="text-[#9db9b4] flex border-none bg-[#283936] items-center justify-center pl-4 rounded-l-lg"
+                >
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#283936] focus:border-none h-full placeholder:text-[#9db9b4] px-4 rounded-l-none pl-2 text-base font-normal leading-normal"
+                  placeholder="Tìm kiếm bằng VIN, Số yêu cầu, Tên khách hàng..."
+                  value=""
+                />
+              </div>
+            </label>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="relative flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#283936] text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+              <div
+                class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"
+              ></div>
+            </button>
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#283936] text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <span class="material-symbols-outlined">account_circle</span>
+            </button>
+          </div>
+        </header>
+        <div class="p-8">
+          <div class="flex flex-wrap justify-between gap-3 mb-8">
+            <div class="flex min-w-72 flex-col gap-2">
+              <p
+                class="text-black dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]"
+              >
+                Báo cáo & Phân tích Trung tâm Dịch vụ
+              </p>
+              <p class="text-gray-600 dark:text-[#9db9b4] text-base font-normal leading-normal">
+                Tổng quan và phân tích chuyên sâu về các hoạt động bảo hành.
+              </p>
+            </div>
+          </div>
+
+          <h2
+            class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5"
+          >
+            Báo cáo Nhanh
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <div
+              class="flex flex-col gap-2 rounded-lg p-6 border border-black/10 dark:border-[#3b544f] bg-white dark:bg-[#111817]"
+            >
+              <p class="text-black dark:text-white text-base font-medium leading-normal">
+                Tóm tắt Yêu cầu
+              </p>
+              <p
+                class="text-black dark:text-white tracking-light text-3xl font-bold leading-tight"
+              >
+                1,482 Yêu cầu
+              </p>
+              <p class="text-[#0bda4d] text-base font-medium leading-normal">
+                Tỷ lệ Phê duyệt 92%
+              </p>
+            </div>
+            <div
+              class="flex flex-col gap-2 rounded-lg p-6 border border-black/10 dark:border-[#3b544f] bg-white dark:bg-[#111817]"
+            >
+              <p class="text-black dark:text-white text-base font-medium leading-normal">
+                Tác động Tài chính
+              </p>
+              <p
+                class="text-black dark:text-white tracking-light text-3xl font-bold leading-tight"
+              >
+                $2.15M
+              </p>
+              <p class="text-gray-600 dark:text-[#9db9b4] text-base font-medium leading-normal">
+                $1.98M Chi phí Đã phê duyệt
+              </p>
+            </div>
+            <div
+              class="flex flex-col gap-2 rounded-lg p-6 border border-black/10 dark:border-[#3b544f] bg-white dark:bg-[#111817]"
+            >
+              <p class="text-black dark:text-white text-base font-medium leading-normal">
+                Lỗi Phụ tùng Hàng đầu
+              </p>
+              <p
+                class="text-black dark:text-white tracking-light text-3xl font-bold leading-tight"
+              >
+                Cảm biến Dung dịch Pin
+              </p>
+              <p class="text-[#fa5838] text-base font-medium leading-normal">
+                152 Lỗi
+              </p>
+            </div>
+          </div>
+
+          <h2
+            class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5"
+          >
+            Tạo Báo cáo
+          </h2>
+          <div
+            class="rounded-lg p-6 border border-black/10 dark:border-[#3b544f] bg-white dark:bg-[#111817] mb-8"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+              <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-black dark:text-white" for="report-type"
+                  >Loại Báo cáo</label
+                >
+                <select
+                  class="w-full rounded-lg border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#10221f] px-3 py-2 text-black dark:text-white focus:border-primary focus:ring-primary"
+                  id="report-type"
+                >
+                  <option>Hiệu suất Kỹ thuật viên</option>
+                  <option>Tóm tắt Tài chính</option>
+                  <option>Phân tích Lỗi Phụ tùng</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-black dark:text-white" for="date-range"
+                  >Khoảng thời gian</label
+                >
+                <input
+                  class="w-full rounded-lg border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#10221f] px-3 py-2 text-black dark:text-white placeholder:text-gray-500 dark:placeholder:text-[#9db9b4] focus:border-primary focus:ring-primary"
+                  id="date-range"
+                  placeholder="Chọn Khoảng thời gian"
+                  type="text"
+                  value="01/01/2024 - 03/31/2024"
+                />
+              </div>
+              <div class="flex flex-col gap-2">
+                <label class="text-sm font-medium text-black dark:text-white" for="filters"
+                  >Bộ lọc</label
+                >
+                <select
+                  class="w-full rounded-lg border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#10221f] px-3 py-2 text-black dark:text-white focus:border-primary focus:ring-primary"
+                  id="filters"
+                >
+                  <option>Tất cả Trung tâm Dịch vụ</option>
+                  <option>Trung tâm A</option>
+                  <option>Trung tâm B</option>
+                </select>
+              </div>
+              <div class="flex gap-4">
+                <button
+                  class="flex-1 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-[#111817] text-sm font-bold leading-normal tracking-[0.015em]"
+                >
+                  <span class="truncate">Tạo Báo cáo</span>
+                </button>
+                <button
+                  class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-gray-300 dark:border-[#3b544f] bg-gray-100 dark:bg-[#10221f] text-black dark:text-white transition-colors hover:bg-gray-200 dark:hover:bg-[#283936]"
+                >
+                  <span class="material-symbols-outlined">download</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div
+              class="lg:col-span-3 rounded-lg p-6 border border-black/10 dark:border-[#3b544f] bg-white dark:bg-[#111817]"
+            >
+              <h3 class="text-black dark:text-white text-lg font-bold mb-4">
+                Xu hướng Yêu cầu
+              </h3>
+              <div class="h-64 bg-gray-100 dark:bg-background-dark/50 rounded-lg p-2">
+                <canvas id="claimsTrendChart" class="w-full h-full"></canvas>
+              </div>
+            </div>
+
+            <div
+              class="lg:col-span-2 rounded-lg p-6 border border-black/10 dark:border-[#3b544f] bg-white dark:bg-[#111817]"
+            >
+              <h3 class="text-black dark:text-white text-lg font-bold mb-4">
+                Phân bổ Yêu cầu theo Trạng thái
+              </h3>
+              <div class="h-64 bg-gray-100 dark:bg-background-dark/50 rounded-lg p-2">
+                <canvas id="claimsPieChart" class="w-full h-full"></canvas>
+              </div>
+            </div>
+
+            <div
+              class="lg:col-span-5 rounded-lg p-6 border border-black/10 dark:border-[#3b544f] bg-white dark:bg-[#111817]"
+            >
+              <h3 class="text-black dark:text-white text-lg font-bold mb-4">
+                Hiệu suất Kỹ thuật viên (Yêu cầu đã xử lý)
+              </h3>
+              <div class="h-64 bg-gray-100 dark:bg-background-dark/50 rounded-lg p-2">
+                <canvas id="technicianBarChart" class="w-full h-full"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Line Chart: Claims Trend (Biểu đồ Đường: Xu hướng Yêu cầu)
+      const ctxLine = document.getElementById("claimsTrendChart").getContext("2d");
+      new Chart(ctxLine, {
+        type: "line",
+        data: {
+          labels: [
+            "Thg 1",
+            "Thg 2",
+            "Thg 3",
+            "Thg 4",
+            "Thg 5",
+            "Thg 6",
+            "Thg 7",
+            "Thg 8",
+            "Thg 9",
+            "Thg 10",
+            "Thg 11",
+            "Thg 12",
+          ],
+          datasets: [
+            {
+              label: "Yêu cầu",
+              data: [120, 150, 180, 200, 170, 190, 210, 230, 220, 200, 180, 160],
+              borderColor: "#13ecc8",
+              backgroundColor: "rgba(19,236,200,0.2)",
+              fill: true,
+              tension: 0.3,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: { 
+              // Đã buộc nhãn chú thích (Legend) là màu trắng
+              legend: { labels: { color: 'white' } } 
+          },
+          scales: {
+            x: { 
+                // Đã buộc nhãn trục X là màu trắng
+                ticks: { color: 'white' }, 
+                grid: { color: document.body.classList.contains('dark') ? '#3b544f' : '#e5e7eb' } 
+            },
+            y: { 
+                // Đã buộc nhãn trục Y là màu trắng
+                ticks: { color: 'white' }, 
+                grid: { color: document.body.classList.contains('dark') ? '#3b544f' : '#e5e7eb' } 
+            },
+          },
+        },
+      });
+
+// ---
+      
+      // Pie Chart: Claims Distribution (Biểu đồ Tròn: Phân bổ Yêu cầu theo Trạng thái)
+      const ctxPie = document.getElementById("claimsPieChart").getContext("2d");
+      new Chart(ctxPie, {
+        type: "pie",
+        data: {
+          labels: ["Đã phê duyệt", "Đã từ chối", "Đang chờ"],
+          datasets: [
+            {
+              data: [75, 20, 5],
+              backgroundColor: ["#0bda4d", "#fa5838", "#facc15"],
+            },
+          ],
+        },
+        // Đã buộc nhãn chú thích (Legend) là màu trắng
+        options: { plugins: { legend: { labels: { color: 'white' } } } },
+      });
+
+// ---
+
+      // Bar Chart: Technician Performance (Biểu đồ Cột: Hiệu suất Kỹ thuật viên)
+      const ctxBar = document.getElementById("technicianBarChart").getContext("2d");
+      new Chart(ctxBar, {
+        type: "bar",
+        data: {
+          labels: ["N. Dũng", "A. Thảo", "L. Bảo", "M. Khang", "K. Việt"],
+          datasets: [
+            {
+              label: "Yêu cầu Đã xử lý",
+              data: [120, 95, 80, 65, 50],
+              backgroundColor: "#13ecc8",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          // Đã buộc nhãn chú thích (Legend) là màu trắng
+          plugins: { legend: { labels: { color: 'white' } } },
+          scales: {
+            x: { 
+                // Đã buộc nhãn trục X là màu trắng
+                ticks: { color: 'white' }, 
+                grid: { color: document.body.classList.contains('dark') ? '#3b544f' : '#e5e7eb' } 
+            },
+            y: { 
+                // Đã buộc nhãn trục Y là màu trắng
+                ticks: { color: 'white' }, 
+                grid: { color: document.body.classList.contains('dark') ? '#3b544f' : '#e5e7eb' } 
+            },
+          },
+        },
+      });
+</script>
+  </body>
+</html>

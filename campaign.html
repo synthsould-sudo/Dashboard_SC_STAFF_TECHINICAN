@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Quản lý Chiến dịch</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ecc8",
+              "background-light": "#f6f8f8",
+              "background-dark": "#10221f",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+  <body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="flex h-screen w-full">
+      <aside class="flex w-64 flex-col bg-[#111817] p-4 text-white">
+        <a href="index.html" class="block hover:bg-[#1a2e2a]">
+          <div class="flex items-center gap-3 p-3">
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="Company Logo"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt2dG284yMwrBn6siQ-qv90-zeoTuyRuQqD8Qr9XAD_UCUkgpI1UvF6jqKm7VV4XUxhNhEb7gslzCZqJFa080jA7yht9gqTpCYB_C6aQ1a2QyHcRUysdIodLjq13ZQ6WZ8EguN1GvtiFEl6XaJCf_UYsBKtf6q3SnVQR54sUqyxdfC8f1h9g7XeaULgWh3FJ1xuO76MT_PXni5I0Mv9tWwSJnFwjoMtWHu9-8jWeVyDA46IUnsOUfkHeeEmX4Iq4F1tYYyr8lMpZ2D');
+              "
+            ></div>
+            <div class="flex flex-col">
+              <h1 class="text-white text-base font-medium leading-normal">
+                Bảo hành EV
+              </h1>
+              <p class="text-[#9db9b4] text-sm font-normal leading-normal">
+                Hệ thống quản lý
+              </p>
+            </div>
+          </div>
+        </a>
+        <nav class="flex flex-col gap-2 mt-4">
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="dashboard.html"
+          >
+            <span class="material-symbols-outlined">dashboard</span>
+            <p class="text-sm font-medium leading-normal">Trang tổng quan</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="custum_profile.html"
+          >
+            <span class="material-symbols-outlined">directions_car</span>
+            <p class="text-sm font-medium leading-normal">
+              Hồ sơ Xe & Khách hàng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Claim.html"
+          >
+            <span class="material-symbols-outlined">receipt_long</span>
+            <p class="text-sm font-medium leading-normal">
+              Xử lý Yêu cầu Bảo hành
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Execution.html"
+          >
+            <span class="material-symbols-outlined">build_circle</span>
+            <p class="text-sm font-medium leading-normal">Thực thi Bảo hành</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary"
+            href="campaign.html"
+          >
+            <span class="material-symbols-outlined">campaign</span>
+            <p class="text-sm font-medium leading-normal">Chiến dịch</p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Internal.html"
+          >
+            <span class="material-symbols-outlined">corporate_fare</span>
+            <p class="text-sm font-medium leading-normal">
+              Quản lý Nội bộ
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Part_Inven.html"
+          >
+            <span class="material-symbols-outlined">inventory_2</span>
+            <p class="text-sm font-medium leading-normal">
+              Quản lý Kho phụ tùng
+            </p>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 text-white"
+            href="Report.html"
+          >
+            <span class="material-symbols-outlined">analytics</span>
+            <p class="text-sm font-medium leading-normal">
+              Báo cáo & Phân tích
+            </p>
+          </a>
+        </nav>
+      </aside>
+      <main class="flex flex-1 flex-col overflow-y-auto">
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-10 py-3 bg-[#111817] sticky top-0 z-10"
+        >
+          <div class="flex items-center gap-8 flex-1">
+            <label class="flex flex-col min-w-40 w-full max-w-lg">
+              <div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+                <div
+                  class="text-[#9db9b4] flex border-none bg-[#283936] items-center justify-center pl-4 rounded-l-lg"
+                >
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#283936] focus:border-none h-full placeholder:text-[#9db9b4] px-4 rounded-l-none pl-2 text-base font-normal leading-normal"
+                  placeholder="Tìm kiếm bằng VIN, Số yêu cầu, Tên khách hàng..."
+                  value=""
+                />
+              </div>
+            </label>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="relative flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#283936] text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+              <div
+                class="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"
+              ></div>
+            </button>
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#283936] text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5"
+            >
+              <span class="material-symbols-outlined">account_circle</span>
+            </button>
+          </div>
+        </header>
+        <div
+          class="flex-1 p-6 lg:p-10 bg-background-light dark:bg-background-dark"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <p
+              class="text-black dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]"
+            >
+              Quản lý Chiến dịch
+            </p>
+            <button
+              class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary px-4 text-sm font-bold text-background-dark"
+            >
+              <span class="material-symbols-outlined">add</span>
+              <span>Tạo Chiến dịch</span>
+            </button>
+          </div>
+          <div class="flex gap-3 py-6 overflow-x-auto">
+            <button
+              class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/20 pl-4 pr-2 text-primary"
+            >
+              <p class="text-sm font-medium leading-normal">Tất cả Loại</p>
+              <span class="material-symbols-outlined">arrow_drop_down</span>
+            </button>
+            <button
+              class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283936] pl-4 pr-2 text-white"
+            >
+              <p class="text-sm font-medium leading-normal">Tất cả Trạng thái</p>
+              <span class="material-symbols-outlined">arrow_drop_down</span>
+            </button>
+            <button
+              class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283936] pl-4 pr-2 text-white"
+            >
+              <p class="text-sm font-medium leading-normal">Đang hoạt động</p>
+            </button>
+            <button
+              class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283936] pl-4 pr-2 text-white"
+            >
+              <p class="text-sm font-medium leading-normal">Đã hoàn thành</p>
+            </button>
+            <button
+              class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#283936] pl-4 pr-2 text-white"
+            >
+              <p class="text-sm font-medium leading-normal">Sắp tới</p>
+            </button>
+          </div>
+          <div class="mt-2 @container">
+            <div
+              class="flex overflow-hidden rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-[#1A2E29]"
+            >
+              <table class="w-full flex-1">
+                <thead class="border-b border-black/10 dark:border-white/10">
+                  <tr class="bg-gray-50 dark:bg-[#1c2725]">
+                    <th
+                      class="px-4 py-3 text-left text-sm font-medium text-gray-600 dark:text-gray-400"
+                    >
+                      ID Chiến dịch
+                    </th>
+                    <th
+                      class="px-4 py-3 text-left text-sm font-medium text-gray-600 dark:text-gray-400"
+                    >
+                      Tên
+                    </th>
+                    <th
+                      class="px-4 py-3 text-left text-sm font-medium text-gray-600 dark:text-gray-400"
+                    >
+                      Loại
+                    </th>
+                    <th
+                      class="px-4 py-3 text-left text-sm font-medium text-gray-600 dark:text-gray-400"
+                    >
+                      Trạng thái
+                    </th>
+                    <th
+                      class="px-4 py-3 text-left text-sm font-medium text-gray-600 dark:text-gray-400"
+                    >
+                      Số xe bị ảnh hưởng
+                    </th>
+                    <th
+                      class="px-4 py-3 text-left text-sm font-medium text-gray-600 dark:text-gray-400"
+                    >
+                      Ngày triển khai
+                    </th>
+                    <th
+                      class="px-4 py-3 text-left text-sm font-medium text-gray-600 dark:text-gray-400"
+                    >
+                      Hành động
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="text-black dark:text-white">
+                  <tr
+                    class="border-t border-t-black/10 dark:border-t-[#3b544f] hover:bg-gray-50 dark:hover:bg-primary/10"
+                  >
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      CAM-00123
+                    </td>
+                    <td class="h-[72px] px-4 py-2">
+                      Thay thế Module Pin
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      Triệu hồi
+                    </td>
+                    <td class="h-[72px] px-4 py-2">
+                      <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-green-500"></span>
+                        <span class="text-sm font-medium text-green-500"
+                          >Đang hoạt động</span
+                        >
+                      </div>
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      11,324
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      2023-10-01
+                    </td>
+                    <td
+                      class="h-[72px] px-4 py-2 text-primary font-bold tracking-[0.015em]"
+                    >
+                      <a href="#">Xem chi tiết</a>
+                    </td>
+                  </tr>
+                  <tr
+                    class="border-t border-t-black/10 dark:border-t-[#3b544f] hover:bg-gray-50 dark:hover:bg-primary/10"
+                  >
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      CAM-00121
+                    </td>
+                    <td class="h-[72px] px-4 py-2">
+                      Cập nhật Phần mềm ECU v2.1
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      Thông báo Dịch vụ
+                    </td>
+                    <td class="h-[72px] px-4 py-2">
+                      <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-green-500"></span>
+                        <span class="text-sm font-medium text-green-500"
+                          >Đang hoạt động</span
+                        >
+                      </div>
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      25,670
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      2023-09-15
+                    </td>
+                    <td
+                      class="h-[72px] px-4 py-2 text-primary font-bold tracking-[0.015em]"
+                    >
+                      <a href="#">Xem chi tiết</a>
+                    </td>
+                  </tr>
+                  <tr
+                    class="border-t border-t-black/10 dark:border-t-[#3b544f] hover:bg-gray-50 dark:hover:bg-primary/10"
+                  >
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      CAM-00115
+                    </td>
+                    <td class="h-[72px] px-4 py-2">
+                      Kiểm tra Dung dịch làm mát Pin
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      Thông báo Dịch vụ
+                    </td>
+                    <td class="h-[72px] px-4 py-2">
+                      <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-blue-500"></span>
+                        <span class="text-sm font-medium text-blue-500"
+                          >Đã hoàn thành</span
+                        >
+                      </div>
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      5,430
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      2023-05-20
+                    </td>
+                    <td
+                      class="h-[72px] px-4 py-2 text-primary font-bold tracking-[0.015em]"
+                    >
+                      <a href="#">Xem chi tiết</a>
+                    </td>
+                  </tr>
+                  <tr
+                    class="border-t border-t-black/10 dark:border-t-[#3b544f] hover:bg-gray-50 dark:hover:bg-primary/10"
+                  >
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      CAM-00125
+                    </td>
+                    <td class="h-[72px] px-4 py-2">
+                      Sửa chữa keo đèn pha
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      Thông báo Dịch vụ
+                    </td>
+                    <td class="h-[72px] px-4 py-2">
+                      <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-yellow-500"></span>
+                        <span class="text-sm font-medium text-yellow-500"
+                          >Sắp tới</span
+                        >
+                      </div>
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      31,500
+                    </td>
+                    <td class="h-[72px] px-4 py-2 text-gray-600 dark:text-gray-400">
+                      2024-01-05
+                    </td>
+                    <td
+                      class="h-[72px] px-4 py-2 text-primary font-bold tracking-[0.015em]"
+                    >
+                      <a href="#">Xem chi tiết</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="pt-12">
+            <h2
+              class="text-black dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3"
+            >
+              CAM-00123: Thay thế Module Pin
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div
+              class="lg:col-span-1 flex flex-col gap-4 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1A2E29] p-6"
+            >
+              <h3 class="text-lg font-semibold text-black dark:text-white">
+                Tóm tắt Chiến dịch
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400">
+                Một đợt triệu hồi chủ động để thay thế các module pin có khả năng bị lỗi
+                trong các lô xe cụ thể nhằm đảm bảo an toàn và hiệu suất.
+              </p>
+              <div class="flex flex-col gap-3">
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600 dark:text-gray-400"
+                    >Ngày triển khai:</span
+                  >
+                  <span class="font-medium text-black dark:text-white"
+                    >01 Thg 10, 2023</span
+                  >
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600 dark:text-gray-400"
+                    >Mục tiêu hoàn thành:</span
+                  >
+                  <span class="font-medium text-black dark:text-white"
+                    >31 Thg 12, 2024</span
+                  >
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-gray-600 dark:text-gray-400">Loại:</span>
+                  <span class="font-medium text-black dark:text-white"
+                    >Triệu hồi</span
+                  >
+                </div>
+              </div>
+              <div class="pt-4">
+                <h4 class="mb-2 text-sm font-medium text-black dark:text-white">
+                  Tiến độ Hoàn thành
+                </h4>
+                <div class="flex items-center gap-4">
+                  <div class="relative size-24">
+                    <svg
+                      class="size-full"
+                      height="36"
+                      viewbox="0 0 36 36"
+                      width="36"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        class="stroke-current text-gray-300 dark:text-gray-700"
+                        cx="18"
+                        cy="18"
+                        fill="none"
+                        r="16"
+                        stroke-width="3"
+                      ></circle>
+                      <circle
+                        class="stroke-current text-primary"
+                        cx="18"
+                        cy="18"
+                        fill="none"
+                        r="16"
+                        stroke-dasharray="100"
+                        stroke-dashoffset="35"
+                        stroke-linecap="round"
+                        stroke-width="3"
+                      ></circle>
+                    </svg>
+                    <div
+                      class="absolute inset-0 flex items-center justify-center"
+                    >
+                      <span class="text-xl font-bold text-black dark:text-white"
+                        >65%</span
+                      >
+                    </div>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="text-2xl font-bold text-black dark:text-white"
+                      >7,361 / 11,324</span
+                    >
+                    <span class="text-sm text-gray-600 dark:text-gray-400"
+                      >Phương tiện đã được bảo dưỡng</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="lg:col-span-2 flex flex-col rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1A2E29]"
+            >
+              <div class="flex border-b border-black/10 dark:border-white/10 px-6">
+                <button
+                  class="border-b-2 border-primary px-4 py-3 text-sm font-semibold text-primary"
+                >
+                  Phương tiện bị ảnh hưởng & Tiến độ
+                </button>
+                <button
+                  class="border-b-2 border-transparent px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white"
+                >
+                  Hướng dẫn Kỹ thuật
+                </button>
+              </div>
+              <div class="p-6">
+                <div class="flex justify-end gap-3 pb-4">
+                  <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg border border-primary/50 bg-primary/20 px-4 text-sm font-bold text-primary"
+                  >
+                    <span class="material-symbols-outlined text-base"
+                      >forward_to_inbox</span
+                    >
+                    <span>Gửi Thông báo Hàng loạt</span>
+                  </button>
+                  <button
+                    class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary px-4 text-sm font-bold text-background-dark"
+                  >
+                    <span class="material-symbols-outlined text-base"
+                      >calendar_add_on</span
+                    >
+                    <span>Ghi nhận Cuộc hẹn</span>
+                  </button>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-sm">
+                    <thead>
+                      <tr class="border-b border-black/10 dark:border-white/10 text-left">
+                        <th class="py-2 pr-4 font-medium text-gray-600 dark:text-gray-400">
+                          VIN
+                        </th>
+                        <th class="py-2 px-4 font-medium text-gray-600 dark:text-gray-400">
+                          Trạng thái Liên hệ
+                        </th>
+                        <th class="py-2 pl-4 font-medium text-gray-600 dark:text-gray-400">
+                          Trạng thái Thực thi
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="text-black dark:text-white">
+                        <td class="py-3 pr-4 text-gray-600 dark:text-gray-300">
+                          ...FA872E5P1034
+                        </td>
+                        <td class="py-3 px-4 text-gray-600 dark:text-gray-300">
+                          Đã thông báo - Email
+                        </td>
+                        <td class="py-3 pl-4 text-green-500">
+                          Đã hoàn thành Dịch vụ
+                        </td>
+                      </tr>
+                      <tr class="text-black dark:text-white">
+                        <td class="py-3 pr-4 text-gray-600 dark:text-gray-300">
+                          ...HF291G9R7088
+                        </td>
+                        <td class="py-3 px-4 text-gray-600 dark:text-gray-300">
+                          Đã đặt lịch hẹn
+                        </td>
+                        <td class="py-3 pl-4 text-yellow-500">
+                          Chờ Dịch vụ
+                        </td>
+                      </tr>
+                      <tr class="text-black dark:text-white">
+                        <td class="py-3 pr-4 text-gray-600 dark:text-gray-300">
+                          ...KL334H2S2190
+                        </td>
+                        <td class="py-3 px-4 text-gray-600 dark:text-gray-300">
+                          Đã thông báo - Thư
+                        </td>
+                        <td class="py-3 pl-4 text-yellow-500">
+                          Chờ Dịch vụ
+                        </td>
+                      </tr>
+                      <tr class="text-black dark:text-white">
+                        <td class="py-3 pr-4 text-gray-600 dark:text-gray-300">
+                          ...MN456J5T8721
+                        </td>
+                        <td class="py-3 px-4 text-red-500">Liên hệ Thất bại</td>
+                        <td class="py-3 pl-4 text-yellow-500">
+                          Chờ Dịch vụ
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Trung Tâm Phê Duyệt Yêu Cầu Bảo Hành EVM</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ecc8",
+              "background-light": "#f6f8f8",
+              "background-dark": "#10221f",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      /* Lớp tùy chỉnh cho mục sidebar đang hoạt động */
+      .sidebar-active {
+        background-color: rgb(19 236 200 / 0.2); /* primary/20 */
+        color: #13ecc8; /* primary color */
+      }
+      .sidebar-inactive {
+        color: rgb(209 213 219); /* gray-300 */
+      }
+      .sidebar-inactive:hover {
+        background-color: rgb(255 255 255 / 0.1); /* white/10 */
+      }
+    </style>
+  </head>
+  <body class="bg-background-light dark:bg-background-dark font-display">
+    <div class="flex h-screen w-full">
+      <aside
+        class="flex w-64 flex-col bg-[#10221f] p-4 text-white dark:bg-black/20"
+      >
+      <a href="index.html" class="block hover:bg-[#1a2e2a]">
+        <div class="flex items-center gap-3 p-3">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+            data-alt="Company Logo"
+            style="
+              background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt2dG284yMwrBn6siQ-qv90-zeoTuyRuQqD8Qr9XAD_UCUkgpI1UvF6jqKm7VV4XUxhNhEb7gslzCZqJFa080jA7yht9gqTpCYB_C6aQ1a2QyHcRUysdIodLjq13ZQ6WZ8EguN1GvtiFEl6XaJCf_UYsBKtf6q3SnVQR54sUqyxdfC8f1h9g7XeaULgWh3FJ1xuO76MT_PXni5I0Mv9tWwSJnFwjoMtWHu9-8jWeVyDA46IUnsOUfkHeeEmX4Iq4F1tYYyr8lMpZ2D');
+            "
+          ></div>
+          <div class="flex flex-col">
+            <h1 class="text-white text-base font-medium leading-normal">
+              Bảo hành EV
+            </h1>
+            <p class="text-[#9db9b4] text-sm font-normal leading-normal">
+              Hệ thống quản lý
+            </p>
+          </div>
+        </div>
+      </a>
+        <div class="flex flex-col gap-4 mt-6">
+          <div class="flex flex-col gap-2">
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-inactive"
+              href="DashboardAdmin.html"
+            >
+              <span class="material-symbols-outlined">dashboard</span>
+              <p class="text-sm font-medium leading-normal">Bảng Điều Khiển</p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-active"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined text-primary"
+                style="font-variation-settings: 'FILL' 1"
+                >description</span
+              >
+              <p class="text-sm font-medium leading-normal">Yêu Cầu Bảo Hành</p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-inactive"
+              href="phutungAdmin.html"
+            >
+              <span class="material-symbols-outlined">build_circle</span>
+              <p class="text-sm font-medium leading-normal">
+                Phụ Tùng và Chính sách
+              </p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-inactive"
+              href="#"
+            >
+              <span class="material-symbols-outlined">monitoring</span>
+              <p class="text-sm font-medium leading-normal">Báo Cáo</p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg sidebar-inactive"
+              href="#"
+            >
+              <span class="material-symbols-outlined">settings</span>
+              <p class="text-sm font-medium leading-normal">Cài Đặt</p>
+            </a>
+          </div>
+        </div>
+        <div class="mt-auto flex gap-3 p-2">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+            data-alt="Ảnh đại diện của nhân viên EVM"
+            style="
+              background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEjHRcgY0wHn7Nn8s2eKTJLUo-YJK3KDX57YqGxwxei_u0VySK5NKqvXFA4Uyzk34ySWImTJpoOvoB9tLed6mwf3snVILJ-N2W_s4sjdfgb0p8sXmwNx0bvOgiKjeLvQDKtoJaJqY5G-xIdax8R12E1KOZ6QZC6aKyNru_m6T_Y4IRzDcZll5Zb8XOrv1eUMRGtMFOQjYhlUQPl4b3Ao9XhNo1vslH1-bB6lwFQKa0ZgHhXCHPfYtEnbNNlcYBIrwBJmOsWM8zkqqY');
+            "
+          ></div>
+          <div class="flex flex-col">
+            <h1 class="text-white text-base font-medium leading-normal">
+              Nhân Viên EVM
+            </h1>
+            <p class="text-gray-400 text-sm font-normal leading-normal">
+              Quản Trị Viên
+            </p>
+          </div>
+        </div>
+      </aside>
+      <main class="flex-1 flex flex-col h-screen overflow-y-auto">
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-10 py-4 sticky top-0 bg-background-dark/80 backdrop-blur-sm z-10"
+        >
+          <p
+            class="text-white text-2xl font-bold leading-tight tracking-[-0.033em]"
+          >
+            Trung Tâm Phê Duyệt Yêu Cầu
+          </p>
+          <div class="flex flex-1 justify-end items-center gap-4">
+            <label class="flex flex-col min-w-40 h-10 max-w-64">
+              <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                <div
+                  class="text-gray-400 flex border-none bg-white/5 items-center justify-center pl-4 rounded-l-lg border-r-0"
+                >
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-white focus:outline-0 focus:ring-0 border-none bg-white/5 h-full placeholder:text-gray-400 px-4 text-base font-normal leading-normal"
+                  placeholder="Tìm kiếm"
+                  value=""
+                />
+              </div>
+            </label>
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-white/5 text-gray-300 hover:text-white hover:bg-white/10"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="Ảnh đại diện của nhân viên EVM"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD22QMgaGlprR_Nw5FogfGU5-2edqlIAJ10YXJelBmoA2a_f9_jd6u7VaOMLWQo3ZDXj5lb3BMGHyHubGCuXFlqGhWdrCYbRmAGPBLfqgt3bCJj-udkahW3BvJAOxErL2Sd1YQes5AyN3-s8N3_kTmAQVveGJhL63MyRiVHvVG0VsrCOvLyycDKWnMqf_CUH5H3HhtVnHVD7jYhEBm5z26B6h2Di0Tvx5MRUjKxJe_dUEsXJh8rldRQWlauuhf4IwGPnlPC3AX3va2m');
+              "
+            ></div>
+          </div>
+        </header>
+        <div class="flex-grow p-6 lg:p-8">
+          <div class="max-w-7xl mx-auto">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+              <h1
+                class="text-white text-4xl font-black leading-tight tracking-[-0.033em]"
+              >
+                Trung Tâm Phê Duyệt Yêu Cầu Bảo Hành
+              </h1>
+              <button
+                id="open-new-claim-modal"
+                class="flex items-center justify-center gap-2 h-10 px-4 bg-primary text-background-dark font-bold rounded-lg text-sm hover:opacity-90 transition-opacity"
+              >
+                <span class="material-symbols-outlined">add_circle</span>
+                Yêu Cầu Mới
+              </button>
+            </div>
+            <div class="mb-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="lg:col-span-2">
+                  <label class="flex flex-col w-full">
+                    <div
+                      class="flex w-full flex-1 items-stretch rounded-lg h-12"
+                    >
+                      <div
+                        class="text-[#9db9b4] flex border-none bg-[#283936] items-center justify-center pl-4 rounded-l-lg"
+                      >
+                        <span class="material-symbols-outlined">search</span>
+                      </div>
+                      <input
+                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#283936] h-full placeholder:text-[#9db9b4] px-4 text-base font-normal leading-normal"
+                        placeholder="Tìm kiếm theo VIN, Mã Yêu Cầu..."
+                        value=""
+                      />
+                    </div>
+                  </label>
+                </div>
+                <div class="lg:col-span-2 flex items-center gap-3">
+                  <div class="relative flex-1">
+                    <button
+                      id="status-filter-btn"
+                      class="flex h-12 w-full items-center justify-between gap-x-2 rounded-lg bg-[#283936] px-4 hover:bg-white/10 transition-colors"
+                    >
+                      <p class="text-white text-sm font-medium leading-normal">
+                        Trạng Thái: Tất Cả
+                      </p>
+                      <span
+                        class="material-symbols-outlined text-white text-xl"
+                        >expand_more</span
+                      >
+                    </button>
+                    <div
+                      id="status-filter-menu"
+                      class="absolute right-0 mt-2 w-48 rounded-lg bg-[#1c2725] border border-[#3b544f] shadow-lg z-20 hidden"
+                    >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-white hover:bg-primary/20 hover:text-primary rounded-t-lg"
+                        >Tất Cả</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-yellow-300 hover:bg-primary/20 hover:text-primary"
+                        >Đang Chờ Xem Xét</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-blue-300 hover:bg-primary/20 hover:text-primary"
+                        >Yêu Cầu Thông Tin</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-green-300 hover:bg-primary/20 hover:text-primary"
+                        >Đã Phê Duyệt</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-red-300 hover:bg-primary/20 hover:text-primary rounded-b-lg"
+                        >Đã Từ Chối</a
+                      >
+                    </div>
+                  </div>
+
+                  <div class="relative flex-1">
+                    <button
+                      id="center-filter-btn"
+                      class="flex h-12 w-full items-center justify-between gap-x-2 rounded-lg bg-[#283936] px-4 hover:bg-white/10 transition-colors"
+                    >
+                      <p class="text-white text-sm font-medium leading-normal">
+                        Trung Tâm Dịch Vụ
+                      </p>
+                      <span
+                        class="material-symbols-outlined text-white text-xl"
+                        >expand_more</span
+                      >
+                    </button>
+                    <div
+                      id="center-filter-menu"
+                      class="absolute right-0 mt-2 w-48 rounded-lg bg-[#1c2725] border border-[#3b544f] shadow-lg z-20 hidden"
+                    >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-white hover:bg-primary/20 hover:text-primary rounded-t-lg"
+                        >Tất Cả</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-white hover:bg-primary/20 hover:text-primary"
+                        >Sửa Chữa Ô Tô Tương Lai</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-white hover:bg-primary/20 hover:text-primary"
+                        >Trung Tâm Dịch Vụ Voltaic</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-white hover:bg-primary/20 hover:text-primary rounded-b-lg"
+                        >Điện Tử Ô Tô Electron</a
+                      >
+                    </div>
+                  </div>
+
+                  <div class="relative flex-1">
+                    <button
+                      id="date-filter-btn"
+                      class="flex h-12 w-full items-center justify-between gap-x-2 rounded-lg bg-[#283936] px-4 hover:bg-white/10 transition-colors"
+                    >
+                      <p class="text-white text-sm font-medium leading-normal">
+                        Khoảng Thời Gian
+                      </p>
+                      <span
+                        class="material-symbols-outlined text-white text-xl"
+                        >expand_more</span
+                      >
+                    </button>
+                    <div
+                      id="date-filter-menu"
+                      class="absolute right-0 mt-2 w-48 rounded-lg bg-[#1c2725] border border-[#3b544f] shadow-lg z-20 hidden"
+                    >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-white hover:bg-primary/20 hover:text-primary rounded-t-lg"
+                        >30 Ngày Qua</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-white hover:bg-primary/20 hover:text-primary"
+                        >Quý Hiện Tại</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-white hover:bg-primary/20 hover:text-primary"
+                        >Năm 2024</a
+                      >
+                      <a
+                        href="#"
+                        class="block px-4 py-2 text-sm text-white hover:bg-primary/20 hover:text-primary rounded-b-lg"
+                        >Tùy Chỉnh</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="overflow-hidden rounded-lg border border-[#3b544f] bg-[#111817]"
+            >
+              <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-[#3b544f]">
+                  <thead class="bg-[#1c2725]">
+                    <tr>
+                      <th
+                        class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider"
+                        scope="col"
+                      >
+                        Mã Yêu Cầu
+                      </th>
+                      <th
+                        class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider"
+                        scope="col"
+                      >
+                        Trung Tâm Dịch Vụ
+                      </th>
+                      <th
+                        class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider"
+                        scope="col"
+                      >
+                        VIN
+                      </th>
+                      <th
+                        class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider"
+                        scope="col"
+                      >
+                        Ngày Gửi
+                      </th>
+                      <th
+                        class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider"
+                        scope="col"
+                      >
+                        Chi Phí Ước Tính
+                      </th>
+                      <th
+                        class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider"
+                        scope="col"
+                      >
+                        Trạng Thái
+                      </th>
+                      <th
+                        class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider"
+                        scope="col"
+                      >
+                        Hành Động
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-[#111817] divide-y divide-[#3b544f]">
+                    <tr>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        EV-789012
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        Sửa Chữa Ô Tô Tương Lai
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        JN8AY16E7B40001
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        2023-10-26
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        $2,450.00
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-500/20 text-yellow-300"
+                          >Đang Chờ Xem Xét</span
+                        >
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm font-medium flex items-center gap-2"
+                      >
+                        <a
+                          class="text-primary hover:text-primary/80 text-sm"
+                          href="#"
+                          >Xem & Phê Duyệt</a
+                        >
+                        <button
+                          class="text-red-400 hover:text-red-500 text-xs font-bold"
+                        >
+                          Từ Chối
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        EV-789011
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        Trung Tâm Dịch Vụ Voltaic
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        5YJSA1CN0D90002
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        2023-10-26
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        $875.50
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-300"
+                          >Yêu Cầu Thông Tin</span
+                        >
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm font-medium flex items-center gap-2"
+                      >
+                        <a
+                          class="text-primary hover:text-primary/80 text-sm"
+                          href="#"
+                          >Xem & Phê Duyệt</a
+                        >
+                        <button
+                          class="text-red-400 hover:text-red-500 text-xs font-bold"
+                        >
+                          Từ Chối
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        EV-789010
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        Điện Tử Ô Tô Electron
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        1G1FY1E88J80003
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        2023-10-25
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        $1,230.00
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-300"
+                          >Đã Phê Duyệt</span
+                        >
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm font-medium"
+                      >
+                        <a
+                          class="text-primary hover:text-primary/80 text-sm"
+                          href="#"
+                          >Xem Chi Tiết</a
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        EV-789009
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        Sửa Chữa Ô Tô Tương Lai
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        WMW13BT06V00004
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        2023-10-24
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        $5,600.00
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-500/20 text-red-300"
+                          >Đã Từ Chối</span
+                        >
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm font-medium"
+                      >
+                        <a
+                          class="text-primary hover:text-primary/80 text-sm"
+                          href="#"
+                          >Xem Chi Tiết</a
+                        >
+                      </td>
+                    </tr>
+                    <tr>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        EV-789008
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        Trung Tâm Dịch Vụ Voltaic
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        JN8AY16E7B40005
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        2023-10-23
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm text-[#9db9b4]"
+                      >
+                        $315.00
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-500/20 text-yellow-300"
+                          >Đang Chờ Xem Xét</span
+                        >
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-sm font-medium flex items-center gap-2"
+                      >
+                        <a
+                          class="text-primary hover:text-primary/80 text-sm"
+                          href="#"
+                          >Xem & Phê Duyệt</a
+                        >
+                        <button
+                          class="text-red-400 hover:text-red-500 text-xs font-bold"
+                        >
+                          Từ Chối
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="new-claim-modal"
+          class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70"
+        >
+          <div
+            class="bg-[#111817] rounded-xl p-8 w-full max-w-2xl border border-[#3b544f]"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-white text-xl font-bold">Tạo Yêu Cầu Bảo Hành Mới</h3>
+              <button
+                id="close-new-claim-modal"
+                class="text-white/70 hover:text-white"
+              >
+                <span class="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            <form class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    class="block text-[#9db9b4] text-sm font-medium mb-1"
+                    for="claim-id"
+                    >Mã Yêu Cầu (Tự động)</label
+                  >
+                  <input
+                    class="w-full h-10 px-3 bg-[#1c2725] border border-[#3b544f] rounded-lg text-white focus:ring-primary focus:border-primary opacity-50 cursor-not-allowed"
+                    type="text"
+                    id="claim-id"
+                    placeholder="EV-789013"
+                    disabled
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-[#9db9b4] text-sm font-medium mb-1"
+                    for="vin-number"
+                    >Số VIN của Xe</label
+                  >
+                  <input
+                    class="w-full h-10 px-3 bg-[#1c2725] border border-[#3b544f] rounded-lg text-white focus:ring-primary focus:border-primary"
+                    type="text"
+                    id="vin-number"
+                    placeholder="Nhập VIN"
+                  />
+                </div>
+              </div>
+              <div>
+                <label
+                  class="block text-[#9db9b4] text-sm font-medium mb-1"
+                  for="service-center"
+                  >Trung Tâm Dịch Vụ</label
+                >
+                <select
+                  class="w-full h-10 px-3 bg-[#1c2725] border border-[#3b544f] rounded-lg text-white focus:ring-primary focus:border-primary"
+                  id="service-center"
+                >
+                  <option class="bg-[#1c2725]">Chọn Trung Tâm</option>
+                  <option class="bg-[#1c2725]">Sửa Chữa Ô Tô Tương Lai</option>
+                  <option class="bg-[#1c2725]">Trung Tâm Dịch Vụ Voltaic</option>
+                  <option class="bg-[#1c2725]">Điện Tử Ô Tô Electron</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  class="block text-[#9db9b4] text-sm font-medium mb-1"
+                  for="fault-description"
+                  >Mô Tả Lỗi</label
+                >
+                <textarea
+                  class="w-full h-24 p-3 bg-[#1c2725] border border-[#3b544f] rounded-lg text-white focus:ring-primary focus:border-primary resize-none"
+                  id="fault-description"
+                  placeholder="Mô tả chi tiết vấn đề hoặc phụ tùng bị lỗi..."
+                ></textarea>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    class="block text-[#9db9b4] text-sm font-medium mb-1"
+                    for="estimated-cost"
+                    >Chi Phí Ước Tính ($)</label
+                  >
+                  <input
+                    class="w-full h-10 px-3 bg-[#1c2725] border border-[#3b544f] rounded-lg text-white focus:ring-primary focus:border-primary"
+                    type="number"
+                    id="estimated-cost"
+                    placeholder="2500.00"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-[#9db9b4] text-sm font-medium mb-1"
+                    for="submission-date"
+                    >Ngày Gửi</label
+                  >
+                  <input
+                    class="w-full h-10 px-3 bg-[#1c2725] border border-[#3b544f] rounded-lg text-white focus:ring-primary focus:border-primary"
+                    type="date"
+                    id="submission-date"
+                    value="2025-11-30"
+                  />
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="w-full flex items-center justify-center rounded-lg h-10 bg-primary text-background-dark font-bold text-sm px-4 mt-6 hover:opacity-90 transition-opacity"
+              >
+                Gửi Yêu Cầu Để Xem Xét
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- Quản lý Modal Thêm Yêu Cầu Mới ---
+        const openModalBtn = document.getElementById("open-new-claim-modal");
+        const closeModalBtn = document.getElementById("close-new-claim-modal");
+        const modal = document.getElementById("new-claim-modal");
+
+        openModalBtn.addEventListener("click", () => {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        });
+
+        closeModalBtn.addEventListener("click", () => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        });
+
+        // Đóng modal khi click ra ngoài
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+          }
+        });
+
+        // --- Quản lý Dropdown Filters ---
+        const filterButtons = document.querySelectorAll(
+          ".grid > div > button"
+        ); // Chọn 3 nút filter
+        const filterMenus = document.querySelectorAll(
+          ".grid > div > div.absolute"
+        ); // Chọn 3 dropdown menus
+
+        filterButtons.forEach((button, index) => {
+          button.addEventListener("click", (e) => {
+            e.stopPropagation(); // Ngăn chặn sự kiện lan truyền
+            const menu = button.nextElementSibling;
+
+            // Đóng tất cả các menu khác
+            filterMenus.forEach((otherMenu) => {
+              if (otherMenu !== menu) {
+                otherMenu.classList.add("hidden");
+              }
+            });
+
+            // Mở/đóng menu hiện tại
+            menu.classList.toggle("hidden");
+          });
+        });
+
+        // Đóng dropdown khi click bất cứ đâu trên body
+        document.body.addEventListener("click", (e) => {
+          filterMenus.forEach((menu) => {
+            if (!menu.contains(e.target) && !e.target.closest('.relative button')) {
+                 menu.classList.add("hidden");
+            }
+          });
+        });
+
+        // Giả lập chọn item trong dropdown (Đóng menu và cập nhật label)
+        filterMenus.forEach((menu) => {
+          menu.querySelectorAll('a').forEach(item => {
+            item.addEventListener('click', (e) => {
+              e.preventDefault();
+              const selectedText = e.target.textContent;
+              const buttonP = menu.previousElementSibling.querySelector('p');
+              
+              let baseText = "Tất Cả";
+              if (buttonP.textContent.includes("Trạng Thái")) {
+                baseText = "Trạng Thái: ";
+              } else if (buttonP.textContent.includes("Trung Tâm")) {
+                baseText = ""; // Giữ nguyên tên trung tâm dịch vụ
+              } else if (buttonP.textContent.includes("Thời Gian")) {
+                baseText = "Khoảng Thời Gian: ";
+              }
+
+              if (buttonP.textContent.includes("Trạng Thái")) {
+                  // Cập nhật text và màu cho Trạng Thái
+                  buttonP.textContent = `Trạng Thái: ${selectedText}`;
+                  const colorClass = e.target.className.match(/text-([a-z]+-?\d+)/);
+                  buttonP.className = `text-sm font-medium leading-normal ${colorClass ? colorClass[0] : 'text-white'}`;
+              } else {
+                  // Cập nhật text cho Trung Tâm và Khoảng Thời Gian
+                  buttonP.textContent = baseText + selectedText;
+                  buttonP.className = 'text-white text-sm font-medium leading-normal';
+              }
+              
+              menu.classList.add("hidden");
+            });
+          });
+        });
+        
+        // Đảm bảo nút Trạng Thái ban đầu có chữ "Tất Cả" màu trắng
+        const statusButtonP = document.getElementById('status-filter-btn').querySelector('p');
+        statusButtonP.textContent = "Trạng Thái: Tất Cả";
+        statusButtonP.classList.remove('text-yellow-300', 'text-blue-300', 'text-green-300', 'text-red-300');
+        statusButtonP.classList.add('text-white');
+      });
+    </script>
+  </body>
+</html>

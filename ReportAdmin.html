@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bảng Điều Khiển Quản Trị EVM</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#13ecc8",
+              "background-light": "#f6f8f8",
+              "background-dark": "#10221f",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      /* Lớp tùy chỉnh cho bộ lọc đang hoạt động (active filter) */
+      .active-filter {
+        background-color: #13ecc8; /* primary color */
+        color: #10221f; /* background-dark color */
+      }
+      /* Lớp tùy chỉnh cho bộ lọc không hoạt động (inactive filter) */
+      .inactive-filter {
+        background-color: rgb(255 255 255 / 0.1); /* white/10 */
+        color: rgb(209 213 219); /* gray-300 */
+      }
+      .inactive-filter:hover {
+        background-color: rgb(255 255 255 / 0.2); /* white/20 */
+      }
+    </style>
+  </head>
+  <body class="bg-background-light dark:bg-background-dark font-display">
+    <div class="flex h-screen w-full">
+      <aside
+        class="flex w-64 flex-col bg-[#10221f] p-4 text-white dark:bg-black/20"
+      >
+      <a href="index.html" class="block hover:bg-[#1a2e2a]">
+        <div class="flex items-center gap-3 p-3">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+            data-alt="Company Logo"
+            style="
+              background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt2dG284yMwrBn6siQ-qv90-zeoTuyRuQqD8Qr9XAD_UCUkgpI1UvF6jqKm7VV4XUxhNhEb7gslzCZqJFa080jA7yht9gqTpCYB_C6aQ1a2QyHcRUysdIodLjq13ZQ6WZ8EguN1GvtiFEl6XaJCf_UYsBKtf6q3SnVQR54sUqyxdfC8f1h9g7XeaULgWh3FJ1xuO76MT_PXni5I0Mv9tWwSJnFwjoMtWHu9-8jWeVyDA46IUnsOUfkHeeEmX4Iq4F1tYYyr8lMpZ2D');
+            "
+          ></div>
+          <div class="flex flex-col">
+            <h1 class="text-white text-base font-medium leading-normal">
+              Bảo hành EV
+            </h1>
+            <p class="text-[#9db9b4] text-sm font-normal leading-normal">
+              Hệ thống quản lý
+            </p>
+          </div>
+        </div>
+      </a>
+        <div class="flex flex-col gap-4 mt-6">
+          <div class="flex flex-col gap-2">
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10"
+              href="DashboardAdmin.html"
+            >
+              <span
+                class="material-symbols-outlined text-primary"
+                style="font-variation-settings: 'FILL' 1"
+                >dashboard</span
+              >
+              <p class="text-sm font-medium leading-normal">Bảng Điều Khiển</p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-white/10""
+              href="BaoHanhAdmin.html"
+            >
+              <span class="material-symbols-outlined">description</span>
+              <p class="text-sm font-medium leading-normal">Yêu Cầu Bảo Hành</p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-white/10"
+              href="phutungAdmin.html"
+            >
+              <span class="material-symbols-outlined">build_circle</span>
+              <p class="text-sm font-medium leading-normal">
+                Phụ Tùng và Chính sách
+              </p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 bg-primary/20 text-primary"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined text-primary"
+                style="font-variation-settings: 'FILL' 1"
+                >monitoring</span
+              >
+              <p class="text-sm font-medium leading-normal">Báo Cáo</p>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-white/10"
+              href="#"
+            >
+              <span class="material-symbols-outlined">settings</span>
+              <p class="text-sm font-medium leading-normal">Cài Đặt</p>
+            </a>
+          </div>
+        </div>
+        <div class="mt-auto flex gap-3 p-2">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+            data-alt="Ảnh đại diện của nhân viên EVM"
+            style="
+              background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEjHRcgY0wHn7Nn8s2eKTJLUo-YJK3KDX57YqGxwxei_u0VySK5NKqvXFA4Uyzk34ySWImTJpoOvoB9tLed6mwf3snVILJ-N2W_s4sjdfgb0p8sXmwNx0bvOgiKjeLvQDKtoJaJqY5G-xIdax8R12E1KOZ6QZC6aKyNru_m6T_Y4IRzDcZll5Zb8XOrv1eUMRGtMFOQjYhlUQPl4b3Ao9XhNo1vslH1-bB6lwFQKa0ZgHhXCHPfYtEnbNNlcYBIrwBJmOsWM8zkqqY');
+            "
+          ></div>
+          <div class="flex flex-col">
+            <h1 class="text-white text-base font-medium leading-normal">
+              Nhân Viên EVM
+            </h1>
+            <p class="text-gray-400 text-sm font-normal leading-normal">
+              Quản Trị Viên
+            </p>
+          </div>
+        </div>
+      </aside>
+      <main class="flex-1 flex flex-col h-screen overflow-y-auto">
+        <header
+          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-10 py-4 sticky top-0 bg-background-dark/80 backdrop-blur-sm z-10"
+        >
+          <div class="flex flex-1 justify-end items-center gap-4">
+            <label class="flex flex-col min-w-40 h-10 max-w-64">
+              <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                <div
+                  class="text-gray-400 flex border-none bg-white/5 items-center justify-center pl-4 rounded-l-lg border-r-0"
+                >
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-white focus:outline-0 focus:ring-0 border-none bg-white/5 h-full placeholder:text-gray-400 px-4 text-base font-normal leading-normal"
+                  placeholder="Tìm kiếm"
+                  value=""
+                />
+              </div>
+            </label>
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-white/5 text-gray-300 hover:text-white hover:bg-white/10"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <div
+              class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+              data-alt="Ảnh đại diện của nhân viên EVM"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD22QMgaGlprR_Nw5FogfGU5-2edqlIAJ10YXJelBmoA2a_f9_jd6u7VaOMLWQo3ZDXj5lb3BMGHyHubGCuXFlqGhWdrCYbRmAGPBLfqgt3bCJj-udkahW3BvJAOxErL2Sd1YQes5AyN3-s8N3_kTmAQVveGJhL63MyRiVHvVG0VsrCOvLyycDKWnMqf_CUH5H3HhtVnHVD7jYhEBm5z26B6h2Di0Tvx5MRUjKxJe_dUEsXJh8rldRQWlauuhf4IwGPnlPC3AX3va2m');
+              "
+            ></div>
+          </div>
+        </header>
+        <div class="p-8 flex-1">
+          <div class="flex flex-col gap-8 max-w-7xl mx-auto">
+            <div class="flex flex-wrap justify-between items-center gap-4">
+              <div class="flex flex-col gap-2">
+                <p
+                  class="text-white text-4xl font-black leading-tight tracking-[-0.033em]"
+                >
+                  Phân Tích AI & Dự Phóng Chi Phí
+                </p>
+                <p class="text-[#9db9b4] text-base font-normal leading-normal">
+                  Thông tin chuyên sâu được hỗ trợ bởi AI về các vấn đề phổ biến
+                  và trách nhiệm tài chính trong tương lai.
+                </p>
+              </div>
+              <button
+                class="bg-primary text-background-dark font-bold py-2 px-6 rounded-lg flex items-center gap-2 hover:opacity-90 transition-opacity"
+              >
+                <span class="material-symbols-outlined"
+                  >download_for_offline</span
+                >
+                Tạo Báo Cáo Chuyên Sâu
+              </button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+              <div class="lg:col-span-3 flex flex-col gap-5">
+                <h2
+                  class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em]"
+                >
+                  Phân Tích Nguyên Nhân Gốc Phổ Biến (Thông tin AI)
+                </h2>
+                <div class="@container">
+                  <div
+                    class="flex overflow-hidden rounded-xl border border-[#3b544f] bg-[#111817]"
+                  >
+                    <table class="w-full">
+                      <thead>
+                        <tr class="bg-[#1c2725]">
+                          <th
+                            class="px-4 py-3 text-left text-white w-[40%] text-sm font-medium leading-normal"
+                          >
+                            Nguyên Nhân Gốc
+                          </th>
+                          <th
+                            class="px-4 py-3 text-left text-white w-[15%] text-sm font-medium leading-normal"
+                          >
+                            Tần Suất
+                          </th>
+                          <th
+                            class="px-4 py-3 text-left text-white w-[25%] text-sm font-medium leading-normal"
+                          >
+                            Mẫu Xe Bị Ảnh Hưởng
+                          </th>
+                          <th
+                            class="px-4 py-3 text-left text-white w-[20%] text-sm font-medium leading-normal"
+                          >
+                            Điểm Tác Động
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="border-t border-t-[#3b544f]">
+                          <td
+                            class="h-[72px] px-4 py-2 text-white text-sm font-normal leading-normal"
+                          >
+                            Giảm Cấp Độ Tế Bào Pin
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-[#9db9b4] text-sm font-normal leading-normal"
+                          >
+                            34%
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-[#9db9b4] text-sm font-normal leading-normal"
+                          >
+                            Model S, Model 3
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-sm font-normal leading-normal"
+                          >
+                            <div class="flex items-center gap-3">
+                              <div
+                                class="w-24 overflow-hidden rounded-full bg-[#3b544f]"
+                              >
+                                <div
+                                  class="h-1.5 rounded-full bg-primary"
+                                  style="width: 92%"
+                                ></div>
+                              </div>
+                              <p
+                                class="text-white text-sm font-medium leading-normal"
+                              >
+                                92
+                              </p>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="border-t border-t-[#3b544f]">
+                          <td
+                            class="h-[72px] px-4 py-2 text-white text-sm font-normal leading-normal"
+                          >
+                            Lỗi Mô-đun Biến Tần
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-[#9db9b4] text-sm font-normal leading-normal"
+                          >
+                            21%
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-[#9db9b4] text-sm font-normal leading-normal"
+                          >
+                            Model X
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-sm font-normal leading-normal"
+                          >
+                            <div class="flex items-center gap-3">
+                              <div
+                                class="w-24 overflow-hidden rounded-full bg-[#3b544f]"
+                              >
+                                <div
+                                  class="h-1.5 rounded-full bg-primary"
+                                  style="width: 85%"
+                                ></div>
+                              </div>
+                              <p
+                                class="text-white text-sm font-medium leading-normal"
+                              >
+                                85
+                              </p>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="border-t border-t-[#3b544f]">
+                          <td
+                            class="h-[72px] px-4 py-2 text-white text-sm font-normal leading-normal"
+                          >
+                            Trục Trặc Bộ Sạc Tích Hợp (OBC)
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-[#9db9b4] text-sm font-normal leading-normal"
+                          >
+                            15%
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-[#9db9b4] text-sm font-normal leading-normal"
+                          >
+                            Model 3, Model Y
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-sm font-normal leading-normal"
+                          >
+                            <div class="flex items-center gap-3">
+                              <div
+                                class="w-24 overflow-hidden rounded-full bg-[#3b544f]"
+                              >
+                                <div
+                                  class="h-1.5 rounded-full bg-primary"
+                                  style="width: 76%"
+                                ></div>
+                              </div>
+                              <p
+                                class="text-white text-sm font-medium leading-normal"
+                              >
+                                76
+                              </p>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr class="border-t border-t-[#3b544f]">
+                          <td
+                            class="h-[72px] px-4 py-2 text-white text-sm font-normal leading-normal"
+                          >
+                            Rò Rỉ Hệ Thống Làm Mát
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-[#9db9b4] text-sm font-normal leading-normal"
+                          >
+                            11%
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-[#9db9b4] text-sm font-normal leading-normal"
+                          >
+                            Model S
+                          </td>
+                          <td
+                            class="h-[72px] px-4 py-2 text-sm font-normal leading-normal"
+                          >
+                            <div class="flex items-center gap-3">
+                              <div
+                                class="w-24 overflow-hidden rounded-full bg-[#3b544f]"
+                              >
+                                <div
+                                  class="h-1.5 rounded-full bg-primary"
+                                  style="width: 68%"
+                                ></div>
+                              </div>
+                              <p
+                                class="text-white text-sm font-medium leading-normal"
+                              >
+                                68
+                              </p>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="lg:col-span-2 flex flex-col gap-5">
+                <div class="flex flex-wrap justify-between items-center gap-4">
+                  <h2
+                    class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em]"
+                  >
+                    Dự Phóng Chi Phí Tương Lai
+                  </h2>
+                  <div
+                    class="flex items-center gap-2 bg-[#111817] p-1 rounded-lg border border-[#3b544f]"
+                  >
+                    <button
+                      class="px-3 py-1 text-sm font-medium text-background-dark bg-primary rounded-md"
+                    >
+                      12 Tháng
+                    </button>
+                    <button
+                      class="px-3 py-1 text-sm font-medium text-white/60 hover:text-white"
+                    >
+                      24 Tháng
+                    </button>
+                  </div>
+                </div>
+                <div class="bg-[#111817] p-6 rounded-xl border border-[#3b544f]">
+                  <p class="text-base font-medium text-[#9db9b4]">
+                    Trách Nhiệm Dự Kiến (12 Tháng)
+                  </p>
+                  <div class="flex items-baseline gap-3 mt-2">
+                    <p class="text-5xl font-black text-white">$14.7M</p>
+                    <div class="flex items-center gap-1 text-[#4ade80]">
+                      <span class="material-symbols-outlined text-lg"
+                        >trending_up</span
+                      >
+                      <p class="text-base font-bold">+5.2%</p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="bg-[#111817] p-6 rounded-xl border border-[#3b544f] flex-grow"
+                >
+                  <div class="flex flex-col h-full">
+                    <p class="text-base font-medium text-white">
+                      Dự Báo Tổng Chi Phí Bảo Hành
+                    </p>
+                    <div class="flex-grow flex items-center justify-center mt-4">
+                      <div
+                        class="w-full h-full min-h-[250px] bg-contain bg-no-repeat bg-center"
+                        data-alt="Biểu đồ đường hiển thị chi phí bảo hành dự kiến tăng trong 12 tháng tới."
+                        style="
+                          background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDs4EbZd4CQSlCouqlwrwtiQ-ZAjag1KZ80yKaamyUBABvjRmtLXO_jbOYHDnwWEYNM5rfuvs8NOMusHCeQ8dAj4S0O2Eb_1e3MUnJGc04VHPWboHGfuyptTzenrn1TDRSDE3MK_1hcPS1CLwqDD0DQ-oZ1yvpuVc9-ImZlDIGSrQg9_scY9O7e5dtAZkscKDAnhv9pA9yB0-jLw1P-ro_yBSgGZf5dZ-2ri5jMgrfJBQFySjK3sPV8Aoid91Fi6GFqtvJ-tWzGO5_T');
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
